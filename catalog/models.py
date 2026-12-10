@@ -24,7 +24,7 @@ class Book(models.Model):
     title = models.CharField(max_length=255)
     slug = models.SlugField(unique=True)
     author = models.ForeignKey(Author, on_delete=models.CASCADE)
-    category = models.ForeignKey(Category, on_delete=models.CASCADE)
+    categories = models.ManyToManyField(Category, related_name='books')
     price = models.DecimalField(max_digits=10, decimal_places=2)
     description = models.TextField()
     cover = models.ImageField(upload_to="books/", blank=True, null=True)
