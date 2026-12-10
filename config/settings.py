@@ -47,10 +47,6 @@ LOGIN_URL = 'accounts:login'
 LOGIN_REDIRECT_URL = 'catalog:book_list'
 LOGOUT_REDIRECT_URL = 'catalog:book_list'
 
-EMAIL_BACKEND = (
-    'django.core.mail.backends.console.EmailBackend'
-)
-
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
