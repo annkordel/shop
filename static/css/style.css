@@ -1,6 +1,10 @@
 
 body {
-   background-color: #B8B4D1;
+   background-color: #F2EBE1;
+    font-family: 'IBM Plex Mono', sans-serif;
+}
+h1, h2, h3, h4, h5 {
+    font-family: 'Gogol', serif;
 }
 
 .card {
@@ -10,4 +14,32 @@ body {
 .card:hover {
     transform: translateY(-4px);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.navbar.bg-dark {
+    background-color: #3C493A !important;
+}
+.site-footer {
+    background-color: #3C493A;   
+    color: #F2EBE1;
+}
+.navbar-brand {
+    font-family: 'Gogol', serif;
+    font-weight: 400;
+    font-size: 2rem;
+    color: #F2EBE1;
+}
+
+@font-face {
+    font-family: 'Gogol';
+    src: url('../fonts/gogol_regular.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+}
+.navbar-nav .nav-link {
+          
+    font-size: 1.1rem;       
+    font-weight: 500;       
+    letter-spacing: 0.5px; 
+    font-family: 'IBM Plex Mono', sans-serif;  
 }
