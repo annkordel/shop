@@ -2,6 +2,7 @@
 body {
    background-color: #F2EBE1;
     font-family: 'IBM Plex Mono', sans-serif;
+    color: #0E1A20;
 }
 h1, h2, h3, h4, h5 {
     font-family: 'Gogol', serif;
@@ -42,4 +43,62 @@ h1, h2, h3, h4, h5 {
     font-weight: 500;       
     letter-spacing: 0.5px; 
     font-family: 'IBM Plex Mono', sans-serif;  
+}
+
+.btn-primary {
+    background-color:  #B5552B !important;
+    border-color: #B5552B !important;
+    color: #F2EBE1 !important; 
+}
+
+
+.btn-outline-danger {
+    color: #B5552B !important;
+    border-color: #B5552B !important;
+}
+
+
+.btn-outline-danger:hover, 
+.btn-outline-danger:focus, 
+.btn-outline-danger:active {
+    background-color: #B5552B !important;
+    border-color: #B5552B !important;
+    color: #F2EBE1 !important; 
+}
+
+
+.btn-outline-danger:hover i, 
+.btn-outline-danger:focus i, 
+.btn-outline-danger:active i {
+    color: #F2EBE1 !important; 
+}
+.text-primary {
+    color: #B5552B !important; 
+}
+
+
+.page-link {
+    color: #3C493A !important; 
+    background-color: #F2EBE1 !important; 
+    border-color: #3C493A !important; 
+}
+
+
+.page-link:hover {
+    color: #F2EBE1 !important; 
+    background-color: #3C493A !important; 
+    border-color: #3C493A !important;
+}
+
+.page-item.active .page-link {
+    color: #F2EBE1 !important; 
+    background-color: #B5552B !important; 
+    border-color: #B5552B !important;
+}
+
+
+.page-item.disabled .page-link {
+    color: #a0a0a0 !important; 
+    background-color: #F2EBE1 !important;
+    border-color: #ccc !important;
 }
