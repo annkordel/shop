@@ -15,10 +15,11 @@
 </head>
 <body class="d-flex flex-column min-vh-100">
 
-    
+    <!-- NAVBAR -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
         <div class="container">
-            <a class="navbar-brand" href="/">Книжный магазин</a>
+            <!-- Ссылка на каталог (главную) через URL-тег -->
+            <a class="navbar-brand" href="{% url 'catalog:book_list' %}">Книжный магазин</a>
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
                 <span class="navbar-toggler-icon"></span>
@@ -26,28 +27,61 @@
 
             <div class="collapse navbar-collapse" id="mainNav">
                 <ul class="navbar-nav me-auto">
-                    <li class="nav-item"><a class="nav-link" href="/">Каталог</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/favorites/">Избранное</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'catalog:book_list' %}">Каталог</a></li>
                 </ul>
+                
                 <ul class="navbar-nav">
-                    <li class="nav-item">
-                        <a class="nav-link" href="/cart/">
-                             Корзина
-                        </a>
-                    </li>
-                    <li class="nav-item"><a class="nav-link" href="/profile/">Профиль</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/login/">Войти</a></li>
+                    {% if user.is_authenticated %}
+                       
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'catalog:favorites' %}">Избранное</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'orders:cart' %}">
+                                <i class="bi bi-cart"></i> Корзина
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'accounts:profile' %}">{{ user.username }}</a>
+                        </li>
+                        <li class="nav-item">
+                           
+                            <form method="post" action="{% url 'accounts:logout' %}" class="d-inline">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-link nav-link" style="display:inline; cursor:pointer;">Выйти</button>
+                            </form>
+                        </li>
+                    {% else %}
+                      
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'accounts:login' %}">Войти</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'accounts:register' %}">Регистрация</a>
+                        </li>
+                    {% endif %}
                 </ul>
             </div>
         </div>
     </nav>
 
-    
+    {% if messages %}
+        <div class="container mt-3">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+   
     <main class="container py-4 flex-grow-1">
         {% block content %}{% endblock %}
     </main>
 
-   
+  
     <footer class="site-footer text-light text-center py-3 mt-auto">
         <div class="container">
             <p class="mb-0">Роща 2026</p>

@@ -1,20 +1,50 @@
 {% extends 'base.html' %}
-
-{% block title %}Главная{% endblock %}
+{% load static %}
 
 {% block content %}
-    <h1 class="mb-4">магазин</h1>
-    <p class="text-muted">товары</p>
-
-    <div class="row">
-        <div class="col-md-4 mb-4">
-            <div class="card">
-                <div class="card-body">
-                    <h5 class="card-title">товар</h5>
-                    <p class="card-text">Bootstrap</p>
-                    <button class="btn btn-primary">Купить</button>
-                </div>
-            </div>
+    {% if page_type == 'catalog' %}
+        {% include 'book_list.html' %}
+        
+    {% elif page_type == 'book_detail' %}
+        {% include 'book_detail.html' %}
+        
+    {% elif page_type == 'favorites' %}
+        {% include 'favorites.html' %}
+        
+    {% elif page_type == 'cart' %}
+        {% include 'cart.html' %}
+        
+    {% elif page_type == 'login' %}
+        {% include 'login.html' %}
+        
+    {% elif page_type == 'register' %}
+        {% include 'register.html' %}
+        
+    {% elif page_type == 'profile' %}
+        {% include 'profile.html' %}
+        
+      {% elif page_type == 'password_change' %}
+        {% include 'password_change.html' %}
+        
+    {% elif page_type == 'password_change_done' %}
+        {% include 'password_change_done.html' %}
+        
+    {% elif page_type == 'password_reset' %}
+        {% include 'password_reset.html' %}
+        
+    {% elif page_type == 'password_reset_done' %}
+        {% include 'password_reset_done.html' %}
+        
+    {% elif page_type == 'password_reset_confirm' %}
+        {% include 'password_reset_confirm.html' %}
+        
+    {% elif page_type == 'password_reset_complete' %}
+        
+        
+    {% else %}
+        <div class="container text-center py-5">
+            <h1>Страница в разработке ({{ page_type }})</h1>
+            <p class="text-muted">Этот раздел еще не сверстан.</p>
         </div>
-    </div>
+    {% endif %}
 {% endblock %}
