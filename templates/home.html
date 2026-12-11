@@ -23,11 +23,23 @@
     {% elif page_type == 'profile' %}
         {% include 'profile.html' %}
         
-    {% elif page_type == 'password_change' %}
+      {% elif page_type == 'password_change' %}
         {% include 'password_change.html' %}
+        
+    {% elif page_type == 'password_change_done' %}
+        {% include 'password_change_done.html' %}
         
     {% elif page_type == 'password_reset' %}
         {% include 'password_reset.html' %}
+        
+    {% elif page_type == 'password_reset_done' %}
+        {% include 'password_reset_done.html' %}
+        
+    {% elif page_type == 'password_reset_confirm' %}
+        {% include 'password_reset_confirm.html' %}
+        
+    {% elif page_type == 'password_reset_complete' %}
+        
         
     {% else %}
         <div class="container text-center py-5">

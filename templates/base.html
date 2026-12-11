@@ -32,7 +32,7 @@
                 
                 <ul class="navbar-nav">
                     {% if user.is_authenticated %}
-                        <!-- Для авторизованных пользователей -->
+                       
                         <li class="nav-item">
                             <a class="nav-link" href="{% url 'catalog:favorites' %}">Избранное</a>
                         </li>
@@ -45,14 +45,14 @@
                             <a class="nav-link" href="{% url 'accounts:profile' %}">{{ user.username }}</a>
                         </li>
                         <li class="nav-item">
-                            <!-- Выход через POST-форму -->
+                           
                             <form method="post" action="{% url 'accounts:logout' %}" class="d-inline">
                                 {% csrf_token %}
                                 <button type="submit" class="btn btn-link nav-link" style="display:inline; cursor:pointer;">Выйти</button>
                             </form>
                         </li>
                     {% else %}
-                        <!-- Для гостей -->
+                      
                         <li class="nav-item">
                             <a class="nav-link" href="{% url 'accounts:login' %}">Войти</a>
                         </li>
@@ -65,7 +65,6 @@
         </div>
     </nav>
 
-    <!-- FLASH-СООБЩЕНИЯ -->
     {% if messages %}
         <div class="container mt-3">
             {% for message in messages %}
@@ -77,12 +76,12 @@
         </div>
     {% endif %}
 
-    <!-- КОНТЕНТ -->
+   
     <main class="container py-4 flex-grow-1">
         {% block content %}{% endblock %}
     </main>
 
-    <!-- FOOTER -->
+  
     <footer class="site-footer text-light text-center py-3 mt-auto">
         <div class="container">
             <p class="mb-0">Роща 2026</p>
