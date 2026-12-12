@@ -181,3 +181,35 @@ h1, h2, h3, h4, h5 {
 .custom-link:hover {
     color: #4a5a47 !important;
 }
+
+.form-control:focus {
+    border-color: #3C493A !important; 
+    box-shadow: 0 0 0 0.25rem rgba(60, 73, 58, 0.25) !important; 
+}
+
+
+:root {
+    --bs-primary: #3C493A;
+    --bs-primary-rgb: 60, 73, 58;
+    --bs-focus-ring-color: rgba(60, 73, 58, 0.25);
+}
+.form-control:focus, 
+input.form-control:focus, 
+textarea.form-control:focus, 
+select.form-control:focus {
+    border-color: #3C493A !important; 
+    box-shadow: 0 0 0 0.25rem rgba(60, 73, 58, 0.25) !important; 
+    outline: none !important;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus, 
+input:-webkit-autofill:active {
+
+    -webkit-box-shadow: 0 0 0 30px #e9eee9 inset !important; 
+
+    -webkit-text-fill-color: #0E1A20 !important; 
+
+    transition: background-color 5000s ease-in-out 0s;
+}
