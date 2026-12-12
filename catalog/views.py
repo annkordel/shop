@@ -119,17 +119,30 @@ def search(request):
     return _catalog_response(request)
 
 
+
 def book_detail(request, book_id):
     """Load one book and expose it to the frontend's existing page template."""
     book = get_object_or_404(
         Book.objects.select_related('author').prefetch_related('categories'),
         pk=book_id,
     )
+
+    next_url = request.GET.get('next', '')
+
+    if not url_has_allowed_host_and_scheme(
+        next_url,
+        allowed_hosts={request.get_host()},
+        require_https=request.is_secure(),
+    ):
+        next_url = ''
+
     return render(request, 'home.html', {
         'page_type': 'book_detail',
         'page_title': book.title,
         'selected_book': book,
+        'next_url': next_url,
     })
+
 
 
 def favorites(request):
