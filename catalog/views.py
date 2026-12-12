@@ -62,6 +62,21 @@ def _catalog_response(request):
     category_id = request.GET.get('category', '').strip()
     sort_option = request.GET.get('sort', 'date')
 
+    errors = []
+
+    min_price = _parse_price(request.GET.get('min_price'), 'min_price', errors)
+    max_price = _parse_price(request.GET.get('max_price'), 'max_price', errors)
+
+    if min_price is not None:
+        books = books.filter(price__gte=min_price)
+
+    if max_price is not None:
+        books = books.filter(price__lte=max_price)
+
+    if min_price is not None and max_price is not None and min_price > max_price:
+        errors.append('Минимальная цена не может быть больше максимальной.')
+        books = Book.objects.none()
+
     if search_query:
         normalized_query = search_query.casefold()
 
@@ -106,6 +121,9 @@ def _catalog_response(request):
         'books': page_obj.object_list,
         'categories': categories,
         'search_query': search_query,
+        'min_price': request.GET.get('min_price', ''),
+        'max_price': request.GET.get('max_price', ''),
+        'errors': errors,
         'selected_category': category_id,
         'sort_option': sort_option,
         'pagination_query_string': query_parameters.urlencode(),
