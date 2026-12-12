@@ -1,0 +1,1939 @@
+[
+{
+  "model": "catalog.category",
+  "pk": 1,
+  "fields": {
+    "name": "Классика"
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 2,
+  "fields": {
+    "name": "Фантастика"
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 3,
+  "fields": {
+    "name": "Детективы"
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 4,
+  "fields": {
+    "name": "Фэнтези"
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 5,
+  "fields": {
+    "name": "Научпоп"
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 6,
+  "fields": {
+    "name": "Поэзия"
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 7,
+  "fields": {
+    "name": "Биография"
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 8,
+  "fields": {
+    "name": "Приключения"
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 9,
+  "fields": {
+    "name": "Ужасы"
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 10,
+  "fields": {
+    "name": "Мемуары"
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 11,
+  "fields": {
+    "name": "Манги"
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 12,
+  "fields": {
+    "name": "Философия"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 1,
+  "fields": {
+    "name": "Лев Толстой"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 2,
+  "fields": {
+    "name": "Фёдор Достоевский"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 3,
+  "fields": {
+    "name": "Антон Чехов"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 4,
+  "fields": {
+    "name": "Александр Пушкин"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 5,
+  "fields": {
+    "name": "Николай Гоголь"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 6,
+  "fields": {
+    "name": "Иван Тургенев"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 7,
+  "fields": {
+    "name": "Михаил Булгаков"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 8,
+  "fields": {
+    "name": "Джейн Остин"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 9,
+  "fields": {
+    "name": "Чарльз Диккенс"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 10,
+  "fields": {
+    "name": "Виктор Гюго"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 11,
+  "fields": {
+    "name": "Айзек Азимов"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 12,
+  "fields": {
+    "name": "Артур Кларк"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 13,
+  "fields": {
+    "name": "Рэй Брэдбери"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 14,
+  "fields": {
+    "name": "Роберт Хайнлайн"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 15,
+  "fields": {
+    "name": "Станислав Лем"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 16,
+  "fields": {
+    "name": "Братья Стругацкие"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 17,
+  "fields": {
+    "name": "Иван Ефремов"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 18,
+  "fields": {
+    "name": "Филип Дик"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 19,
+  "fields": {
+    "name": "Урсула Ле Гуин"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 20,
+  "fields": {
+    "name": "Клиффорд Саймак"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 21,
+  "fields": {
+    "name": "Агата Кристи"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 22,
+  "fields": {
+    "name": "Артур Конан Дойл"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 23,
+  "fields": {
+    "name": "Жорж Сименон"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 24,
+  "fields": {
+    "name": "Рекс Стаут"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 25,
+  "fields": {
+    "name": "Борис Акунин"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 26,
+  "fields": {
+    "name": "Александра Маринина"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 27,
+  "fields": {
+    "name": "Дарья Донцова"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 28,
+  "fields": {
+    "name": "Татьяна Устинова"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 29,
+  "fields": {
+    "name": "Ю Несбё"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 30,
+  "fields": {
+    "name": "Стиг Ларссон"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 31,
+  "fields": {
+    "name": "Джон Рональд Руэл Толкин"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 32,
+  "fields": {
+    "name": "Джоан Роулинг"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 33,
+  "fields": {
+    "name": "Джордж Мартин"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 34,
+  "fields": {
+    "name": "Анджей Сапковский"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 35,
+  "fields": {
+    "name": "Терри Пратчетт"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 36,
+  "fields": {
+    "name": "Роберт Джордан"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 37,
+  "fields": {
+    "name": "Брэндон Сандерсон"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 38,
+  "fields": {
+    "name": "Клайв Льюис"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 39,
+  "fields": {
+    "name": "Диана Уинн Джонс"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 40,
+  "fields": {
+    "name": "Стивен Хокинг"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 41,
+  "fields": {
+    "name": "Карл Саган"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 42,
+  "fields": {
+    "name": "Ричард Докинз"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 43,
+  "fields": {
+    "name": "Билл Брайсон"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 44,
+  "fields": {
+    "name": "Митио Каку"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 45,
+  "fields": {
+    "name": "Брайан Грин"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 46,
+  "fields": {
+    "name": "Джаред Даймонд"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 47,
+  "fields": {
+    "name": "Оливер Сакс"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 48,
+  "fields": {
+    "name": "Станислав Дробышевский"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 49,
+  "fields": {
+    "name": "Александр Марков"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 50,
+  "fields": {
+    "name": "Александр Блок"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 51,
+  "fields": {
+    "name": "Сергей Есенин"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 52,
+  "fields": {
+    "name": "Анна Ахматова"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 53,
+  "fields": {
+    "name": "Марина Цветаева"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 54,
+  "fields": {
+    "name": "Владимир Маяковский"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 55,
+  "fields": {
+    "name": "Борис Пастернак"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 56,
+  "fields": {
+    "name": "Иосиф Бродский"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 57,
+  "fields": {
+    "name": "Михаил Лермонтов"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 58,
+  "fields": {
+    "name": "Уильям Шекспир"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 59,
+  "fields": {
+    "name": "Шарль Бодлер"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 60,
+  "fields": {
+    "name": "Уолтер Айзексон"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 61,
+  "fields": {
+    "name": "Роберт Каро"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 62,
+  "fields": {
+    "name": "Стейси Шифф"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 63,
+  "fields": {
+    "name": "Дэвид Маккалоу"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 64,
+  "fields": {
+    "name": "Рон Черноу"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 65,
+  "fields": {
+    "name": "Эндрю Ходжес"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 66,
+  "fields": {
+    "name": "Элизабет Дженкинс"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 67,
+  "fields": {
+    "name": "Ирина Оболенская"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 68,
+  "fields": {
+    "name": "Анри Труайя"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 69,
+  "fields": {
+    "name": "Николай Кареев"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 70,
+  "fields": {
+    "name": "Жюль Верн"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 71,
+  "fields": {
+    "name": "Джек Лондон"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 72,
+  "fields": {
+    "name": "Александр Дюма"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 73,
+  "fields": {
+    "name": "Рафаэль Сабатини"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 74,
+  "fields": {
+    "name": "Луи Буссенар"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 75,
+  "fields": {
+    "name": "Роберт Льюис Стивенсон"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 76,
+  "fields": {
+    "name": "Генри Райдер Хаггард"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 77,
+  "fields": {
+    "name": "Джеймс Фенимор Купер"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 78,
+  "fields": {
+    "name": "Майкл Крайтон"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 79,
+  "fields": {
+    "name": "Даниэль Дефо"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 80,
+  "fields": {
+    "name": "Стивен Кинг"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 81,
+  "fields": {
+    "name": "Говард Лавкрафт"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 82,
+  "fields": {
+    "name": "Эдгар Аллан По"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 83,
+  "fields": {
+    "name": "Брэм Стокер"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 84,
+  "fields": {
+    "name": "Мэри Шелли"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 85,
+  "fields": {
+    "name": "Клайв Баркер"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 86,
+  "fields": {
+    "name": "Ширли Джексон"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 87,
+  "fields": {
+    "name": "Гастон Леру"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 88,
+  "fields": {
+    "name": "Питер Страуб"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 89,
+  "fields": {
+    "name": "Джо Хилл"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 90,
+  "fields": {
+    "name": "Анна Франк"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 91,
+  "fields": {
+    "name": "Владимир Набоков"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 92,
+  "fields": {
+    "name": "Нельсон Мандела"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 93,
+  "fields": {
+    "name": "Мишель Обама"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 94,
+  "fields": {
+    "name": "Тревор Ноа"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 95,
+  "fields": {
+    "name": "Фредерик Дуглас"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 96,
+  "fields": {
+    "name": "Майя Энджелоу"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 97,
+  "fields": {
+    "name": "Патти Смит"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 98,
+  "fields": {
+    "name": "Джеймс Фрей"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 99,
+  "fields": {
+    "name": "Осаму Тэдзука"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 100,
+  "fields": {
+    "name": "Эйитиро Ода"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 101,
+  "fields": {
+    "name": "Масаси Кисимото"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 102,
+  "fields": {
+    "name": "Акира Торияма"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 103,
+  "fields": {
+    "name": "Наоки Урасава"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 104,
+  "fields": {
+    "name": "Хадзимэ Исаяма"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 105,
+  "fields": {
+    "name": "Дзюндзи Ито"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 106,
+  "fields": {
+    "name": "Такэси Обата"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 107,
+  "fields": {
+    "name": "Нацуки Такая"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 108,
+  "fields": {
+    "name": "Румико Такахаси"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 109,
+  "fields": {
+    "name": "Платон"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 110,
+  "fields": {
+    "name": "Аристотель"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 111,
+  "fields": {
+    "name": "Фридрих Ницше"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 112,
+  "fields": {
+    "name": "Иммануил Кант"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 113,
+  "fields": {
+    "name": "Рене Декарт"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 114,
+  "fields": {
+    "name": "Жан-Поль Сартр"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 115,
+  "fields": {
+    "name": "Альбер Камю"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 116,
+  "fields": {
+    "name": "Артур Шопенгауэр"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 117,
+  "fields": {
+    "name": "Сенека"
+  }
+},
+{
+  "model": "catalog.author",
+  "pk": 118,
+  "fields": {
+    "name": "Конфуций"
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 1,
+  "fields": {
+    "title": "Война и мир",
+    "slug": "Классика-1",
+    "author": 1,
+    "price": "45.00",
+    "description": "Роман-эпопея о жизни русского общества во время наполеоновских войн.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.393Z",
+    "categories": [
+      1,
+      8
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 2,
+  "fields": {
+    "title": "Преступление и наказание",
+    "slug": "Классика-2",
+    "author": 2,
+    "price": "38.00",
+    "description": "Психологический роман о преступлении, совести и нравственном выборе.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.404Z",
+    "categories": [
+      1
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 3,
+  "fields": {
+    "title": "Вишнёвый сад",
+    "slug": "Классика-3",
+    "author": 3,
+    "price": "25.00",
+    "description": "Пьеса о переменах в жизни дворянской семьи.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.414Z",
+    "categories": [
+      1
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 4,
+  "fields": {
+    "title": "Евгений Онегин",
+    "slug": "Классика-4",
+    "author": 4,
+    "price": "30.00",
+    "description": "Роман в стихах о любви, дружбе и судьбе.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.420Z",
+    "categories": [
+      1
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 5,
+  "fields": {
+    "title": "Гордость и предубеждение",
+    "slug": "Классика-5",
+    "author": 8,
+    "price": "35.00",
+    "description": "Роман о любви, общественных условностях и человеческих характерах.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.426Z",
+    "categories": [
+      1
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 6,
+  "fields": {
+    "title": "Основание",
+    "slug": "Фантастика-1",
+    "author": 11,
+    "price": "42.00",
+    "description": "Научно-фантастический роман о будущем галактической цивилизации.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.433Z",
+    "categories": [
+      2
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 7,
+  "fields": {
+    "title": "2001: Космическая одиссея",
+    "slug": "Фантастика-2",
+    "author": 12,
+    "price": "40.00",
+    "description": "История исследования космоса и контакта с неизвестным разумом.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.440Z",
+    "categories": [
+      2
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 8,
+  "fields": {
+    "title": "Марсианские хроники",
+    "slug": "Фантастика-3",
+    "author": 13,
+    "price": "36.00",
+    "description": "Цикл рассказов о колонизации Марса.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.446Z",
+    "categories": [
+      2
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 9,
+  "fields": {
+    "title": "Солярис",
+    "slug": "Фантастика-4",
+    "author": 15,
+    "price": "39.00",
+    "description": "Роман о загадочной планете и границах человеческого познания.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.452Z",
+    "categories": [
+      2,
+      12
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 10,
+  "fields": {
+    "title": "Пикник на обочине",
+    "slug": "Фантастика-5",
+    "author": 16,
+    "price": "34.00",
+    "description": "История сталкеров, исследующих загадочную Зону.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.461Z",
+    "categories": [
+      2,
+      8
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 11,
+  "fields": {
+    "title": "Убийство в Восточном экспрессе",
+    "slug": "Детективы-1",
+    "author": 21,
+    "price": "32.00",
+    "description": "Знаменитый детектив о загадочном убийстве в поезде.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.471Z",
+    "categories": [
+      3
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 12,
+  "fields": {
+    "title": "Собака Баскервилей",
+    "slug": "Детективы-2",
+    "author": 22,
+    "price": "30.00",
+    "description": "Шерлок Холмс расследует таинственную историю старинного рода.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.477Z",
+    "categories": [
+      3
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 13,
+  "fields": {
+    "title": "Мегрэ расставляет ловушку",
+    "slug": "Детективы-3",
+    "author": 23,
+    "price": "29.00",
+    "description": "Комиссар Мегрэ расследует серию преступлений в Париже.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.484Z",
+    "categories": [
+      3
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 14,
+  "fields": {
+    "title": "Азазель",
+    "slug": "Детективы-4",
+    "author": 25,
+    "price": "35.00",
+    "description": "Первое расследование молодого сыщика Эраста Фандорина.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.490Z",
+    "categories": [
+      3
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 15,
+  "fields": {
+    "title": "Девушка с татуировкой дракона",
+    "slug": "Детективы-5",
+    "author": 30,
+    "price": "40.00",
+    "description": "Журналист и хакер расследуют давнее исчезновение девушки.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.496Z",
+    "categories": [
+      3
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 16,
+  "fields": {
+    "title": "Хоббит, или Туда и обратно",
+    "slug": "Фэнтези-1",
+    "author": 31,
+    "price": "39.00",
+    "description": "Путешествие хоббита Бильбо Бэггинса к горе дракона.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.503Z",
+    "categories": [
+      4
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 17,
+  "fields": {
+    "title": "Гарри Поттер и философский камень",
+    "slug": "Фэнтези-2",
+    "author": 32,
+    "price": "42.00",
+    "description": "Начало приключений юного волшебника в школе Хогвартс.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.511Z",
+    "categories": [
+      4,
+      8
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 18,
+  "fields": {
+    "title": "Игра престолов",
+    "slug": "Фэнтези-3",
+    "author": 33,
+    "price": "48.00",
+    "description": "История борьбы знатных домов за власть в вымышленном мире.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.520Z",
+    "categories": [
+      4
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 19,
+  "fields": {
+    "title": "Последнее желание",
+    "slug": "Фэнтези-4",
+    "author": 34,
+    "price": "37.00",
+    "description": "Сборник историй о ведьмаке Геральте.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.527Z",
+    "categories": [
+      4
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 20,
+  "fields": {
+    "title": "Стража! Стража!",
+    "slug": "Фэнтези-5",
+    "author": 35,
+    "price": "35.00",
+    "description": "Юмористическое фэнтези о городской страже Анк-Морпорка.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.533Z",
+    "categories": [
+      4
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 21,
+  "fields": {
+    "title": "Краткая история времени",
+    "slug": "Научпоп-1",
+    "author": 40,
+    "price": "44.00",
+    "description": "Популярное изложение вопросов происхождения и устройства Вселенной.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.539Z",
+    "categories": [
+      5
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 22,
+  "fields": {
+    "title": "Космос",
+    "slug": "Научпоп-2",
+    "author": 41,
+    "price": "46.00",
+    "description": "Увлекательное путешествие по истории астрономии и науки.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.546Z",
+    "categories": [
+      5
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 23,
+  "fields": {
+    "title": "Эгоистичный ген",
+    "slug": "Научпоп-3",
+    "author": 42,
+    "price": "42.00",
+    "description": "Популярное объяснение эволюции с точки зрения генов.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.552Z",
+    "categories": [
+      5
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 24,
+  "fields": {
+    "title": "Краткая история почти всего на свете",
+    "slug": "Научпоп-4",
+    "author": 43,
+    "price": "40.00",
+    "description": "Обзор важнейших научных открытий и явлений природы.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.558Z",
+    "categories": [
+      5
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 25,
+  "fields": {
+    "title": "Физика невозможного",
+    "slug": "Научпоп-5",
+    "author": 44,
+    "price": "43.00",
+    "description": "Научный взгляд на технологии, которые пока кажутся фантастикой.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.564Z",
+    "categories": [
+      5
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 26,
+  "fields": {
+    "title": "Стихотворения",
+    "slug": "Поэзия-1",
+    "author": 50,
+    "price": "24.00",
+    "description": "Избранная лирика одного из крупнейших поэтов Серебряного века.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.571Z",
+    "categories": [
+      6
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 27,
+  "fields": {
+    "title": "Москва кабацкая",
+    "slug": "Поэзия-2",
+    "author": 51,
+    "price": "26.00",
+    "description": "Известный поэтический цикл о жизни, любви и одиночестве.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.577Z",
+    "categories": [
+      6
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 28,
+  "fields": {
+    "title": "Реквием",
+    "slug": "Поэзия-3",
+    "author": 52,
+    "price": "25.00",
+    "description": "Поэтическое произведение о трагедии и человеческой памяти.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.584Z",
+    "categories": [
+      6
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 29,
+  "fields": {
+    "title": "Стихотворения",
+    "slug": "Поэзия-4",
+    "author": 53,
+    "price": "27.00",
+    "description": "Избранные произведения поэтессы.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.590Z",
+    "categories": [
+      6
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 30,
+  "fields": {
+    "title": "Облако в штанах",
+    "slug": "Поэзия-5",
+    "author": 54,
+    "price": "28.00",
+    "description": "Поэма о любви, обществе и внутреннем протесте.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.596Z",
+    "categories": [
+      6
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 31,
+  "fields": {
+    "title": "Стив Джобс",
+    "slug": "Биография-1",
+    "author": 60,
+    "price": "49.00",
+    "description": "Биография основателя Apple, основанная на интервью и документах.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.603Z",
+    "categories": [
+      7
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 32,
+  "fields": {
+    "title": "Годы Линдона Джонсона. Путь к власти",
+    "slug": "Биография-2",
+    "author": 61,
+    "price": "52.00",
+    "description": "Исследование жизни и политической карьеры американского президента.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.609Z",
+    "categories": [
+      7
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 33,
+  "fields": {
+    "title": "Клеопатра",
+    "slug": "Биография-3",
+    "author": 62,
+    "price": "45.00",
+    "description": "Биография знаменитой правительницы Древнего Египта.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.615Z",
+    "categories": [
+      7
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 34,
+  "fields": {
+    "title": "Трумэн",
+    "slug": "Биография-4",
+    "author": 63,
+    "price": "48.00",
+    "description": "Биография президента США Гарри Трумэна.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.622Z",
+    "categories": [
+      7
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 35,
+  "fields": {
+    "title": "Титан",
+    "slug": "Биография-5",
+    "author": 64,
+    "price": "50.00",
+    "description": "История жизни предпринимателя Джона Рокфеллера.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.629Z",
+    "categories": [
+      7
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 36,
+  "fields": {
+    "title": "Двадцать тысяч лье под водой",
+    "slug": "Приключения-1",
+    "author": 70,
+    "price": "35.00",
+    "description": "Морское путешествие на загадочной подводной лодке «Наутилус».",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.636Z",
+    "categories": [
+      2,
+      8
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 37,
+  "fields": {
+    "title": "Белый Клык",
+    "slug": "Приключения-2",
+    "author": 71,
+    "price": "30.00",
+    "description": "История дикого волка, который учится жить рядом с человеком.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.645Z",
+    "categories": [
+      8
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 38,
+  "fields": {
+    "title": "Три мушкетёра",
+    "slug": "Приключения-3",
+    "author": 72,
+    "price": "38.00",
+    "description": "Приключения д’Артаньяна и трёх мушкетёров.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.652Z",
+    "categories": [
+      8
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 39,
+  "fields": {
+    "title": "Морской ястреб",
+    "slug": "Приключения-4",
+    "author": 73,
+    "price": "34.00",
+    "description": "Исторический приключенческий роман о морских сражениях.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.658Z",
+    "categories": [
+      8
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 40,
+  "fields": {
+    "title": "Копи царя Соломона",
+    "slug": "Приключения-5",
+    "author": 76,
+    "price": "32.00",
+    "description": "Экспедиция в поисках легендарных сокровищ.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.664Z",
+    "categories": [
+      8
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 41,
+  "fields": {
+    "title": "Оно",
+    "slug": "Ужасы-1",
+    "author": 80,
+    "price": "48.00",
+    "description": "История загадочного зла, преследующего жителей небольшого города.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.671Z",
+    "categories": [
+      9
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 42,
+  "fields": {
+    "title": "Зов Ктулху",
+    "slug": "Ужасы-2",
+    "author": 81,
+    "price": "32.00",
+    "description": "Рассказ о древнем существе и пугающих тайнах мира.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.677Z",
+    "categories": [
+      9
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 43,
+  "fields": {
+    "title": "Чёрный кот",
+    "slug": "Ужасы-3",
+    "author": 82,
+    "price": "25.00",
+    "description": "Мрачный рассказ о страхе, вине и безумии.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.684Z",
+    "categories": [
+      9
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 44,
+  "fields": {
+    "title": "Дракула",
+    "slug": "Ужасы-4",
+    "author": 83,
+    "price": "36.00",
+    "description": "Классический роман о графе-вампире.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.690Z",
+    "categories": [
+      1,
+      9
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 45,
+  "fields": {
+    "title": "Франкенштейн",
+    "slug": "Ужасы-5",
+    "author": 84,
+    "price": "34.00",
+    "description": "История учёного, создавшего искусственную жизнь.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.698Z",
+    "categories": [
+      1,
+      9
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 46,
+  "fields": {
+    "title": "Дневник Анны Франк",
+    "slug": "Мемуары-1",
+    "author": 90,
+    "price": "30.00",
+    "description": "Дневниковые записи девочки, скрывавшейся во время Второй мировой войны.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.712Z",
+    "categories": [
+      10
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 47,
+  "fields": {
+    "title": "Другие берега",
+    "slug": "Мемуары-2",
+    "author": 91,
+    "price": "35.00",
+    "description": "Автобиографические воспоминания писателя о детстве и юности.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.718Z",
+    "categories": [
+      10
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 48,
+  "fields": {
+    "title": "Долгий путь к свободе",
+    "slug": "Мемуары-3",
+    "author": 92,
+    "price": "42.00",
+    "description": "Автобиография южноафриканского политика и борца за равноправие.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.724Z",
+    "categories": [
+      10
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 49,
+  "fields": {
+    "title": "Становление",
+    "slug": "Мемуары-4",
+    "author": 93,
+    "price": "40.00",
+    "description": "Воспоминания бывшей первой леди США о своей жизни.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.731Z",
+    "categories": [
+      10
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 50,
+  "fields": {
+    "title": "Рожденный преступником",
+    "slug": "Мемуары-5",
+    "author": 94,
+    "price": "38.00",
+    "description": "Автобиографические истории комика о детстве и взрослении.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.737Z",
+    "categories": [
+      10
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 51,
+  "fields": {
+    "title": "Астробой. Том 1",
+    "slug": "Манги-1",
+    "author": 99,
+    "price": "28.00",
+    "description": "Приключения робота-мальчика в мире будущего.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.745Z",
+    "categories": [
+      11
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 52,
+  "fields": {
+    "title": "Ван-Пис. Том 1",
+    "slug": "Манги-2",
+    "author": 100,
+    "price": "30.00",
+    "description": "Начало путешествия Манки Д. Луффи в поисках сокровищ.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.751Z",
+    "categories": [
+      11
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 53,
+  "fields": {
+    "title": "Наруто. Том 1",
+    "slug": "Манги-3",
+    "author": 101,
+    "price": "30.00",
+    "description": "История юного ниндзя, мечтающего стать Хокагэ.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.757Z",
+    "categories": [
+      11
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 54,
+  "fields": {
+    "title": "Жемчуг дракона. Том 1",
+    "slug": "Манги-4",
+    "author": 102,
+    "price": "29.00",
+    "description": "Начало приключений Сон Гоку в поисках драконьих жемчугов.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.763Z",
+    "categories": [
+      11
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 55,
+  "fields": {
+    "title": "Спираль",
+    "slug": "Манги-5",
+    "author": 105,
+    "price": "34.00",
+    "description": "Мистическая история о городе, охваченном странным проклятием.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.769Z",
+    "categories": [
+      11
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 56,
+  "fields": {
+    "title": "Государство",
+    "slug": "Философия-1",
+    "author": 109,
+    "price": "32.00",
+    "description": "Философский диалог о справедливости и идеальном государстве.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.776Z",
+    "categories": [
+      12
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 57,
+  "fields": {
+    "title": "Никомахова этика",
+    "slug": "Философия-2",
+    "author": 110,
+    "price": "35.00",
+    "description": "Рассуждения о добродетели, счастье и нравственности.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.782Z",
+    "categories": [
+      12
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 58,
+  "fields": {
+    "title": "Так говорил Заратустра",
+    "slug": "Философия-3",
+    "author": 111,
+    "price": "34.00",
+    "description": "Философское произведение о человеке и переоценке ценностей.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.788Z",
+    "categories": [
+      12
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 59,
+  "fields": {
+    "title": "Критика чистого разума",
+    "slug": "Философия-4",
+    "author": 112,
+    "price": "45.00",
+    "description": "Фундаментальный труд о возможностях и границах познания.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.794Z",
+    "categories": [
+      12
+    ]
+  }
+},
+{
+  "model": "catalog.book",
+  "pk": 60,
+  "fields": {
+    "title": "Рассуждение о методе",
+    "slug": "Философия-5",
+    "author": 113,
+    "price": "28.00",
+    "description": "Работа о методах научного познания и мышления.",
+    "cover": "",
+    "in_stock": true,
+    "created_at": "2026-12-10T22:05:25.801Z",
+    "categories": [
+      12
+    ]
+  }
+}
+]
