@@ -60,6 +60,20 @@
                             class="btn btn-outline-success">
                             Подробнее
                         </a>
+                        <form method="post" action="{% url 'catalog:toggle_favorite' book.id %}" class="mt-2">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+
+                        {% if book.id in favorite_book_ids %}
+                            <button type="submit" class="btn btn-danger btn-sm">
+                                Удалить из избранного
+                            </button>
+                        {% else %}
+                            <button type="submit" class="btn btn-outline-danger btn-sm">
+                                В избранное
+                            </button>
+                        {% endif %}
+                         </form>
                         <p class="card-text">{{ book.price }} руб.</p>
                         <p class="card-text">
                             {% for category in book.categories.all %}

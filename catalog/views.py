@@ -99,6 +99,8 @@ def _catalog_response(request):
     query_parameters = request.GET.copy()
     query_parameters.pop('page', None)
 
+    favorite_book_ids = _get_favorite_ids(request)
+
     return render(request, 'catalog/book_list.html', {
         'page_obj': page_obj,
         'books': page_obj.object_list,
@@ -107,6 +109,7 @@ def _catalog_response(request):
         'selected_category': category_id,
         'sort_option': sort_option,
         'pagination_query_string': query_parameters.urlencode(),
+        'favorite_book_ids': favorite_book_ids,
     })
 
 def book_list(request):
