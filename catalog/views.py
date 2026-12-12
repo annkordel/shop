@@ -54,82 +54,81 @@ def _parse_price(value, parameter_name, errors):
 
     return price
 
-
 def _catalog_response(request):
-    """Build the filtered and paginated catalog context used by catalog pages."""
     books = Book.objects.select_related('author').prefetch_related('categories')
-    errors = []
+    categories = Category.objects.order_by('name')
 
     search_query = request.GET.get('q', '').strip()
-    category_value = request.GET.get('category', '').strip()
-    minimum_price = _parse_price(request.GET.get('price_min'), 'price_min', errors)
-    maximum_price = _parse_price(request.GET.get('price_max'), 'price_max', errors)
+    category_id = request.GET.get('category', '').strip()
+    sort_option = request.GET.get('sort', 'date')
+
+    errors = []
+
+    min_price = _parse_price(request.GET.get('min_price'), 'min_price', errors)
+    max_price = _parse_price(request.GET.get('max_price'), 'max_price', errors)
+
+    if min_price is not None:
+        books = books.filter(price__gte=min_price)
+
+    if max_price is not None:
+        books = books.filter(price__lte=max_price)
+
+    if min_price is not None and max_price is not None and min_price > max_price:
+        errors.append('Минимальная цена не может быть больше максимальной.')
+        books = Book.objects.none()
 
     if search_query:
-        # Search only fields present in the agreed Book/Author schema.
-        # SQLite's built-in case-insensitive LIKE does not fully support Cyrillic.
-        # Use Python's Unicode casefold through a registered SQLite SQL function.
+        normalized_query = search_query.casefold()
+
         if connection.vendor == 'sqlite':
-            folded_query = search_query.casefold()
             books = books.annotate(
-                _search_title=UnicodeCasefold(F('title')),
-                _search_description=UnicodeCasefold(F('description')),
-                _search_author=UnicodeCasefold(F('author__name')),
+                title_search=UnicodeCasefold(F('title')),
+                author_search=UnicodeCasefold(F('author__name'))
             ).filter(
-                Q(_search_title__contains=folded_query)
-                | Q(_search_description__contains=folded_query)
-                | Q(_search_author__contains=folded_query)
+                Q(title_search__contains=normalized_query) |
+                Q(author_search__contains=normalized_query)
             )
         else:
             books = books.filter(
-                Q(title__icontains=search_query)
-                | Q(description__icontains=search_query)
-                | Q(author__name__icontains=search_query)
+                Q(title__icontains=search_query) |
+                Q(author__name__icontains=search_query)
             )
 
-    if category_value:
-        if category_value.isdecimal():
-            books = books.filter(categories__id=int(category_value))
-        else:
-            errors.append('Параметр category должен содержать идентификатор категории.')
+    if category_id:
+        books = books.filter(categories__id=category_id)
 
-    if minimum_price is not None:
-        books = books.filter(price__gte=minimum_price)
-    if maximum_price is not None:
-        books = books.filter(price__lte=maximum_price)
-    if minimum_price is not None and maximum_price is not None and minimum_price > maximum_price:
-        errors.append('Минимальная цена не может быть больше максимальной.')
-        # Do not silently return a misleading subset when the range is contradictory.
-        books = Book.objects.none()
+    sort_options = {
+        'date': ('-created_at', '-pk'),
+        'title': ('title', 'pk'),
+        'author': ('author__name', 'title', 'pk'),
+    }
 
-    brand_value = request.GET.get('brand', '').strip()
-    if brand_value:
-        # There is no brand field or Brand model in the supplied database schema.
-        errors.append('Фильтр по бренду пока недоступен: поле бренда отсутствует в модели Book.')
+    if sort_option not in sort_options:
+        sort_option = 'date'
 
-    books = books.distinct().order_by('-created_at', '-pk')
+    books = books.distinct().order_by(*sort_options[sort_option])
+
     paginator = Paginator(books, BOOKS_PER_PAGE)
     page_obj = paginator.get_page(request.GET.get('page'))
 
     query_parameters = request.GET.copy()
     query_parameters.pop('page', None)
 
-    context = {
-        'page_type': 'catalog',
-        'page_title': 'Каталог книг',
-        'books': page_obj.object_list,
-        'page_obj': page_obj,
-        'is_paginated': page_obj.has_other_pages(),
-        'categories': Category.objects.order_by('name'),
-        'search_query': search_query,
-        'selected_category': category_value,
-        'price_min': request.GET.get('price_min', ''),
-        'price_max': request.GET.get('price_max', ''),
-        'filter_errors': errors,
-        'pagination_query_string': query_parameters.urlencode(),
-    }
-    return render(request, 'home.html', context)
+    favorite_book_ids = _get_favorite_ids(request)
 
+    return render(request, 'catalog/book_list.html', {
+        'page_obj': page_obj,
+        'books': page_obj.object_list,
+        'categories': categories,
+        'search_query': search_query,
+        'min_price': request.GET.get('min_price', ''),
+        'max_price': request.GET.get('max_price', ''),
+        'errors': errors,
+        'selected_category': category_id,
+        'sort_option': sort_option,
+        'pagination_query_string': query_parameters.urlencode(),
+        'favorite_book_ids': favorite_book_ids,
+    })
 
 def book_list(request):
     """Display the catalog with optional category/price filters and pagination."""
@@ -141,17 +140,30 @@ def search(request):
     return _catalog_response(request)
 
 
+
 def book_detail(request, book_id):
     """Load one book and expose it to the frontend's existing page template."""
     book = get_object_or_404(
         Book.objects.select_related('author').prefetch_related('categories'),
         pk=book_id,
     )
+
+    next_url = request.GET.get('next', '')
+
+    if not url_has_allowed_host_and_scheme(
+        next_url,
+        allowed_hosts={request.get_host()},
+        require_https=request.is_secure(),
+    ):
+        next_url = ''
+
     return render(request, 'home.html', {
         'page_type': 'book_detail',
         'page_title': book.title,
         'selected_book': book,
+        'next_url': next_url,
     })
+
 
 
 def favorites(request):

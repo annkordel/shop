@@ -1,0 +1,147 @@
+{% extends 'base.html' %}
+
+{% block title %}Каталог книг{% endblock %}
+
+{% block content %}
+    <h1 class="mb-4">Каталог книг</h1>
+
+    <!-- Поиск, фильтрация и сортировка -->
+    {% for error in errors %}
+    <div class="alert alert-danger">{{ error }}</div>{% endfor %}
+
+    <form method="get" class="row g-3 mb-4">
+        <div class="col-md-5">
+            <input
+                type="text"
+                name="q"
+                class="form-control"
+                placeholder="Название книги или автор"
+                value="{{ search_query }}"
+            >
+        </div>
+
+        <div class="col-md-3">
+        <select name="category" class="form-select">
+            <option value="">Все категории</option>
+            {% for category in categories %}
+                <option
+                    value="{{ category.id }}"
+                    {% if selected_category == category.id|stringformat:"s" %}selected{% endif %}
+                >
+                    {{ category.name }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+        <div class="col-md-2">
+            <input
+                type="number"
+                name="min_price"
+                class="form-control"
+                placeholder="Цена от"
+                min="0"
+                step="0.01"
+                value="{{ min_price }}"
+            >
+        </div>
+
+        <div class="col-md-2">
+            <input
+                type="number"
+                name="max_price"
+                class="form-control"
+                placeholder="Цена до"
+                min="0"
+                step="0.01"
+                value="{{ max_price }}"
+            >
+        </div>
+
+        <div class="col-md-2">
+        <select name="sort" class="form-select">
+            <option value="date" {% if sort_option == 'date' %}selected{% endif %}>Сначала новые</option>
+            <option value="title" {% if sort_option == 'title' %}selected{% endif %}>По названию</option>
+            <option value="author" {% if sort_option == 'author' %}selected{% endif %}>По автору</option>
+        </select>
+    </div>
+
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-success w-100">Найти</button>
+        </div>
+    </form>
+
+    <!-- Список книг -->
+    <div class="row">
+        {% for book in page_obj %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    {% if book.cover %}
+                        <img src="{{ book.cover.url }}" class="card-img-top" alt="{{ book.title }}">
+                    {% endif %}
+
+                    <div class="card-body">
+                        <h5 class="card-title">{{ book.title }}</h5>
+                        <p class="card-text">{{ book.author.name }}</p>
+                        <a href="{% url 'catalog:book_detail' book.id %}?next={{ request.get_full_path|urlencode }}"
+                            class="btn btn-outline-success">
+                            Подробнее
+                        </a>
+                        <form method="post" action="{% url 'catalog:toggle_favorite' book.id %}" class="mt-2">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+
+                        {% if book.id in favorite_book_ids %}
+                            <button type="submit" class="btn btn-danger btn-sm">
+                                Удалить из избранного
+                            </button>
+                        {% else %}
+                            <button type="submit" class="btn btn-outline-danger btn-sm">
+                                В избранное
+                            </button>
+                        {% endif %}
+                         </form>
+                        <p class="card-text">{{ book.price }} руб.</p>
+                        <p class="card-text">
+                            {% for category in book.categories.all %}
+                                <span class="badge bg-secondary">{{ category.name }}</span>
+                            {% endfor %}
+                        </p>
+                        {% if book.in_stock %}
+                            <span class="text-success">В наличии</span>
+                        {% else %}
+                            <span class="text-danger">Нет в наличии</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <p>Книги не найдены.</p>
+        {% endfor %}
+    </div>
+
+    <!-- Пагинация -->
+    {% if page_obj.has_other_pages %}
+        <nav aria-label="Навигация по страницам">
+            <ul class="pagination justify-content-center">
+                {% if page_obj.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link" href="?{{ pagination_query_string }}&page={{ page_obj.previous_page_number }}">Назад</a>
+                    </li>
+                {% endif %}
+
+                {% for number in page_obj.paginator.page_range %}
+                    <li class="page-item {% if page_obj.number == number %}active{% endif %}">
+                        <a class="page-link" href="?{{ pagination_query_string }}&page={{ number }}">{{ number }}</a>
+                    </li>
+                {% endfor %}
+
+                {% if page_obj.has_next %}
+                    <li class="page-item">
+                        <a class="page-link" href="?{{ pagination_query_string }}&page={{ page_obj.next_page_number }}">Вперёд</a>
+                    </li>
+                {% endif %}
+            </ul>
+        </nav>
+    {% endif %}
+{% endblock %}
