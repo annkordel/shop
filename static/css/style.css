@@ -1,4 +1,3 @@
-
 body {
    background-color: #F2EBE1;
     font-family: 'IBM Plex Mono', sans-serif;
@@ -170,5 +169,46 @@ h1, h2, h3, h4, h5 {
         z-index: 10;                             
     }
 .price-color {
-    color: #B5552B !important; /* Твой терракотовый цвет */
+    color: #B5552B !important;
+}
+
+.custom-link {
+    color: #2a3328 !important; 
+    
+    font-weight: 500;
+}
+.custom-link:hover {
+    color: #4a5a47 !important;
+}
+
+.form-control:focus {
+    border-color: #3C493A !important; 
+    box-shadow: 0 0 0 0.25rem rgba(60, 73, 58, 0.25) !important; 
+}
+
+
+:root {
+    --bs-primary: #3C493A;
+    --bs-primary-rgb: 60, 73, 58;
+    --bs-focus-ring-color: rgba(60, 73, 58, 0.25);
+}
+.form-control:focus, 
+input.form-control:focus, 
+textarea.form-control:focus, 
+select.form-control:focus {
+    border-color: #3C493A !important; 
+    box-shadow: 0 0 0 0.25rem rgba(60, 73, 58, 0.25) !important; 
+    outline: none !important;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus, 
+input:-webkit-autofill:active {
+
+    -webkit-box-shadow: 0 0 0 30px #e9eee9 inset !important; 
+
+    -webkit-text-fill-color: #0E1A20 !important; 
+
+    transition: background-color 5000s ease-in-out 0s;
 }
