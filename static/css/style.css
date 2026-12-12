@@ -170,5 +170,14 @@ h1, h2, h3, h4, h5 {
         z-index: 10;                             
     }
 .price-color {
-    color: #B5552B !important; /* Твой терракотовый цвет */
+    color: #B5552B !important;
+}
+
+.custom-link {
+    color: #2a3328 !important; 
+    
+    font-weight: 500;
+}
+.custom-link:hover {
+    color: #4a5a47 !important;
 }
