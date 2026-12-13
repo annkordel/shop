@@ -190,6 +190,7 @@ def book_detail(request, book_id):
         'page_title': book.title,
         'selected_book': book,
         'next_url': next_url,
+        'favorite_book_ids': _get_favorite_ids(request),
     })
 
 def favorites(request):
