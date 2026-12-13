@@ -1091,7 +1091,7 @@
     "author": 21,
     "price": "32.00",
     "description": "Знаменитый детектив о загадочном убийстве в поезде.",
-    "cover": "",
+    "cover": "books/11.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.471Z",
     "categories": [
@@ -1108,7 +1108,7 @@
     "author": 22,
     "price": "30.00",
     "description": "Шерлок Холмс расследует таинственную историю старинного рода.",
-    "cover": "",
+    "cover": "books/12.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.477Z",
     "categories": [
@@ -1125,7 +1125,7 @@
     "author": 23,
     "price": "29.00",
     "description": "Комиссар Мегрэ расследует серию преступлений в Париже.",
-    "cover": "",
+    "cover": "books/13.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.484Z",
     "categories": [
@@ -1142,7 +1142,7 @@
     "author": 25,
     "price": "35.00",
     "description": "Первое расследование молодого сыщика Эраста Фандорина.",
-    "cover": "",
+    "cover": "books/14.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.490Z",
     "categories": [
@@ -1159,7 +1159,7 @@
     "author": 30,
     "price": "40.00",
     "description": "Журналист и хакер расследуют давнее исчезновение девушки.",
-    "cover": "",
+    "cover": "books/15.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.496Z",
     "categories": [
@@ -1176,7 +1176,7 @@
     "author": 31,
     "price": "39.00",
     "description": "Путешествие хоббита Бильбо Бэггинса к горе дракона.",
-    "cover": "",
+    "cover": "books/16.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.503Z",
     "categories": [
@@ -1193,7 +1193,7 @@
     "author": 32,
     "price": "42.00",
     "description": "Начало приключений юного волшебника в школе Хогвартс.",
-    "cover": "",
+    "cover": "books/17.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.511Z",
     "categories": [
@@ -1211,7 +1211,7 @@
     "author": 33,
     "price": "48.00",
     "description": "История борьбы знатных домов за власть в вымышленном мире.",
-    "cover": "",
+    "cover": "books/18.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.520Z",
     "categories": [
@@ -1228,7 +1228,7 @@
     "author": 34,
     "price": "37.00",
     "description": "Сборник историй о ведьмаке Геральте.",
-    "cover": "",
+    "cover": "books/19.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.527Z",
     "categories": [
@@ -1245,7 +1245,7 @@
     "author": 35,
     "price": "35.00",
     "description": "Юмористическое фэнтези о городской страже Анк-Морпорка.",
-    "cover": "",
+    "cover": "books/20.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.533Z",
     "categories": [
@@ -1262,7 +1262,7 @@
     "author": 40,
     "price": "44.00",
     "description": "Популярное изложение вопросов происхождения и устройства Вселенной.",
-    "cover": "",
+    "cover": "books/21.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.539Z",
     "categories": [
@@ -1279,7 +1279,7 @@
     "author": 41,
     "price": "46.00",
     "description": "Увлекательное путешествие по истории астрономии и науки.",
-    "cover": "",
+    "cover": "books/22.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.546Z",
     "categories": [
@@ -1296,7 +1296,7 @@
     "author": 42,
     "price": "42.00",
     "description": "Популярное объяснение эволюции с точки зрения генов.",
-    "cover": "",
+    "cover": "books/23.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.552Z",
     "categories": [
@@ -1313,7 +1313,7 @@
     "author": 43,
     "price": "40.00",
     "description": "Обзор важнейших научных открытий и явлений природы.",
-    "cover": "",
+    "cover": "books/24.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.558Z",
     "categories": [
@@ -1330,7 +1330,7 @@
     "author": 44,
     "price": "43.00",
     "description": "Научный взгляд на технологии, которые пока кажутся фантастикой.",
-    "cover": "",
+    "cover": "books/25.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.564Z",
     "categories": [
@@ -1347,7 +1347,7 @@
     "author": 50,
     "price": "24.00",
     "description": "Избранная лирика одного из крупнейших поэтов Серебряного века.",
-    "cover": "",
+    "cover": "books/26.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.571Z",
     "categories": [
@@ -1364,7 +1364,7 @@
     "author": 51,
     "price": "26.00",
     "description": "Известный поэтический цикл о жизни, любви и одиночестве.",
-    "cover": "",
+    "cover": "books/27.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.577Z",
     "categories": [
@@ -1381,7 +1381,7 @@
     "author": 52,
     "price": "25.00",
     "description": "Поэтическое произведение о трагедии и человеческой памяти.",
-    "cover": "",
+    "cover": "books/28.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.584Z",
     "categories": [
@@ -1398,7 +1398,7 @@
     "author": 53,
     "price": "27.00",
     "description": "Избранные произведения поэтессы.",
-    "cover": "",
+    "cover": "books/29.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.590Z",
     "categories": [
@@ -1415,7 +1415,7 @@
     "author": 54,
     "price": "28.00",
     "description": "Поэма о любви, обществе и внутреннем протесте.",
-    "cover": "",
+    "cover": "books/30.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.596Z",
     "categories": [
@@ -1432,7 +1432,7 @@
     "author": 60,
     "price": "49.00",
     "description": "Биография основателя Apple, основанная на интервью и документах.",
-    "cover": "",
+    "cover": "books/31.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.603Z",
     "categories": [
@@ -1449,7 +1449,7 @@
     "author": 61,
     "price": "52.00",
     "description": "Исследование жизни и политической карьеры американского президента.",
-    "cover": "",
+    "cover": "books/32.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.609Z",
     "categories": [
@@ -1466,7 +1466,7 @@
     "author": 62,
     "price": "45.00",
     "description": "Биография знаменитой правительницы Древнего Египта.",
-    "cover": "",
+    "cover": "books/33.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.615Z",
     "categories": [
@@ -1483,7 +1483,7 @@
     "author": 63,
     "price": "48.00",
     "description": "Биография президента США Гарри Трумэна.",
-    "cover": "",
+    "cover": "books/34.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.622Z",
     "categories": [
@@ -1500,7 +1500,7 @@
     "author": 64,
     "price": "50.00",
     "description": "История жизни предпринимателя Джона Рокфеллера.",
-    "cover": "",
+    "cover": "books/35.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.629Z",
     "categories": [
@@ -1517,7 +1517,7 @@
     "author": 70,
     "price": "35.00",
     "description": "Морское путешествие на загадочной подводной лодке «Наутилус».",
-    "cover": "",
+    "cover": "books/36.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.636Z",
     "categories": [
@@ -1535,7 +1535,7 @@
     "author": 71,
     "price": "30.00",
     "description": "История дикого волка, который учится жить рядом с человеком.",
-    "cover": "",
+    "cover": "books/37.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.645Z",
     "categories": [
@@ -1552,7 +1552,7 @@
     "author": 72,
     "price": "38.00",
     "description": "Приключения д’Артаньяна и трёх мушкетёров.",
-    "cover": "",
+    "cover": "books/38.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.652Z",
     "categories": [
@@ -1569,7 +1569,7 @@
     "author": 73,
     "price": "34.00",
     "description": "Исторический приключенческий роман о морских сражениях.",
-    "cover": "",
+    "cover": "books/39.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.658Z",
     "categories": [
@@ -1586,7 +1586,7 @@
     "author": 76,
     "price": "32.00",
     "description": "Экспедиция в поисках легендарных сокровищ.",
-    "cover": "",
+    "cover": "books/40.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.664Z",
     "categories": [
@@ -1603,7 +1603,7 @@
     "author": 80,
     "price": "48.00",
     "description": "История загадочного зла, преследующего жителей небольшого города.",
-    "cover": "",
+    "cover": "books/41.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.671Z",
     "categories": [
@@ -1620,7 +1620,7 @@
     "author": 81,
     "price": "32.00",
     "description": "Рассказ о древнем существе и пугающих тайнах мира.",
-    "cover": "",
+    "cover": "books/42.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.677Z",
     "categories": [
@@ -1637,7 +1637,7 @@
     "author": 82,
     "price": "25.00",
     "description": "Мрачный рассказ о страхе, вине и безумии.",
-    "cover": "",
+    "cover": "books/43.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.684Z",
     "categories": [
@@ -1654,7 +1654,7 @@
     "author": 83,
     "price": "36.00",
     "description": "Классический роман о графе-вампире.",
-    "cover": "",
+    "cover": "books/44.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.690Z",
     "categories": [
@@ -1672,7 +1672,7 @@
     "author": 84,
     "price": "34.00",
     "description": "История учёного, создавшего искусственную жизнь.",
-    "cover": "",
+    "cover": "books/45.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.698Z",
     "categories": [
@@ -1690,7 +1690,7 @@
     "author": 90,
     "price": "30.00",
     "description": "Дневниковые записи девочки, скрывавшейся во время Второй мировой войны.",
-    "cover": "",
+    "cover": "books/46.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.712Z",
     "categories": [
@@ -1707,7 +1707,7 @@
     "author": 91,
     "price": "35.00",
     "description": "Автобиографические воспоминания писателя о детстве и юности.",
-    "cover": "",
+    "cover": "books/47.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.718Z",
     "categories": [
@@ -1724,7 +1724,7 @@
     "author": 92,
     "price": "42.00",
     "description": "Автобиография южноафриканского политика и борца за равноправие.",
-    "cover": "",
+    "cover": "books/48.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.724Z",
     "categories": [
@@ -1741,7 +1741,7 @@
     "author": 93,
     "price": "40.00",
     "description": "Воспоминания бывшей первой леди США о своей жизни.",
-    "cover": "",
+    "cover": "books/49.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.731Z",
     "categories": [
@@ -1758,7 +1758,7 @@
     "author": 94,
     "price": "38.00",
     "description": "Автобиографические истории комика о детстве и взрослении.",
-    "cover": "",
+    "cover": "books/50.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.737Z",
     "categories": [
@@ -1775,7 +1775,7 @@
     "author": 99,
     "price": "28.00",
     "description": "Приключения робота-мальчика в мире будущего.",
-    "cover": "",
+    "cover": "books/51.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.745Z",
     "categories": [
@@ -1792,7 +1792,7 @@
     "author": 100,
     "price": "30.00",
     "description": "Начало путешествия Манки Д. Луффи в поисках сокровищ.",
-    "cover": "",
+    "cover": "books/52.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.751Z",
     "categories": [
@@ -1809,7 +1809,7 @@
     "author": 101,
     "price": "30.00",
     "description": "История юного ниндзя, мечтающего стать Хокагэ.",
-    "cover": "",
+    "cover": "books/53.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.757Z",
     "categories": [
@@ -1826,7 +1826,7 @@
     "author": 102,
     "price": "29.00",
     "description": "Начало приключений Сон Гоку в поисках драконьих жемчугов.",
-    "cover": "",
+    "cover": "books/54.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.763Z",
     "categories": [
@@ -1843,7 +1843,7 @@
     "author": 105,
     "price": "34.00",
     "description": "Мистическая история о городе, охваченном странным проклятием.",
-    "cover": "",
+    "cover": "books/55.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.769Z",
     "categories": [
@@ -1860,7 +1860,7 @@
     "author": 109,
     "price": "32.00",
     "description": "Философский диалог о справедливости и идеальном государстве.",
-    "cover": "",
+    "cover": "books/56.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.776Z",
     "categories": [
@@ -1877,7 +1877,7 @@
     "author": 110,
     "price": "35.00",
     "description": "Рассуждения о добродетели, счастье и нравственности.",
-    "cover": "",
+    "cover": "books/57.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.782Z",
     "categories": [
@@ -1894,7 +1894,7 @@
     "author": 111,
     "price": "34.00",
     "description": "Философское произведение о человеке и переоценке ценностей.",
-    "cover": "",
+    "cover": "books/58.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.788Z",
     "categories": [
@@ -1911,7 +1911,7 @@
     "author": 112,
     "price": "45.00",
     "description": "Фундаментальный труд о возможностях и границах познания.",
-    "cover": "",
+    "cover": "books/59.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.794Z",
     "categories": [
@@ -1928,7 +1928,7 @@
     "author": 113,
     "price": "28.00",
     "description": "Работа о методах научного познания и мышления.",
-    "cover": "",
+    "cover": "books/60.jpg",
     "in_stock": true,
     "created_at": "2026-12-10T22:05:25.801Z",
     "categories": [
