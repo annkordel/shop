@@ -203,8 +203,15 @@ def favorites(request):
         .prefetch_related('categories')
     )
 
-    search_query = request.GET.get('q', '').strip()
+    search_query = request.GET.get(
+        'search',
+        request.GET.get('q', '')
+    ).strip()
+
     sort_option = request.GET.get('sort', 'date')
+
+    if sort_option == 'date_desc':
+        sort_option = 'date'
 
     if search_query:
         converted_query = _convert_english_layout_to_russian(search_query)
