@@ -104,3 +104,80 @@ class CatalogViewsTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.context['page_obj'].number, 2)
         self.assertEqual(len(response.context['books']), 2)
+
+
+    def test_favorites_search_matches_title_and_author(self):
+        self.client.post(
+            reverse('catalog:toggle_favorite', args=[self.book.pk])
+        )
+
+        response = self.client.get(
+            reverse('catalog:favorites'),
+            {'q': 'тестовая книга'},
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(list(response.context['books']), [self.book])
+
+        response = self.client.get(
+            reverse('catalog:favorites'),
+            {'q': 'тестовый автор'},
+        )
+
+        self.assertEqual(list(response.context['books']), [self.book])
+
+    def test_favorites_sort_by_title(self):
+        second_book = Book.objects.create(
+            title='Альфа',
+            slug='alpha-book',
+            author=self.author,
+            price=Decimal('10.00'),
+            in_stock=True,
+        )
+
+        self.client.post(
+            reverse('catalog:toggle_favorite', args=[self.book.pk])
+        )
+        self.client.post(
+            reverse('catalog:toggle_favorite', args=[second_book.pk])
+        )
+
+        response = self.client.get(
+            reverse('catalog:favorites'),
+            {'sort': 'title'},
+        )
+
+        self.assertEqual(
+            list(response.context['books']),
+            [second_book, self.book],
+        )
+
+    def test_favorites_paginates_results(self):
+        favorite_ids = []
+
+        for number in range(13):
+            book = Book.objects.create(
+                title=f'Favorite book {number}',
+                slug=f'favorite-book-{number}',
+                author=self.author,
+                price=Decimal('5.00'),
+                in_stock=True,
+            )
+            favorite_ids.append(book.pk)
+
+        session = self.client.session
+        session['favorite_book_ids'] = favorite_ids
+        session.save()
+
+        response = self.client.get(
+            reverse('catalog:favorites'),
+            {'page': '2', 'sort': 'title'},
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.context['page_obj'].number, 2)
+        self.assertEqual(len(response.context['books']), 1)
+        self.assertEqual(
+            response.context['pagination_query_string'],
+            'sort=title',
+        )
