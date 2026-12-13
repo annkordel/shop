@@ -1,17 +1,18 @@
+from decimal import Decimal
+
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth import REDIRECT_FIELD_NAME, login, logout
+from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import AuthenticationForm
 from django.shortcuts import redirect, render
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
-from django.contrib.auth.decorators import login_required
 
 from .forms import RegistrationForm
 
 
 def _login_redirect_target(request):
-    """Accept only same-host redirect targets after successful authentication."""
     target = request.POST.get(REDIRECT_FIELD_NAME) or request.GET.get(REDIRECT_FIELD_NAME)
     if target and url_has_allowed_host_and_scheme(
         target,
@@ -23,7 +24,6 @@ def _login_redirect_target(request):
 
 
 def register(request):
-    """Register a user using Django's built-in user model and validation."""
     if request.user.is_authenticated:
         return redirect(settings.LOGIN_REDIRECT_URL)
 
@@ -42,7 +42,6 @@ def register(request):
 
 
 def login_view(request):
-    """Authenticate a user with Django's standard AuthenticationForm."""
     if request.user.is_authenticated:
         return redirect(settings.LOGIN_REDIRECT_URL)
 
@@ -61,7 +60,6 @@ def login_view(request):
 
 @require_POST
 def logout_view(request):
-    """Log out through POST to avoid state-changing GET requests."""
     logout(request)
     messages.success(request, 'Вы вышли из аккаунта.')
     return redirect(settings.LOGOUT_REDIRECT_URL)
@@ -69,12 +67,26 @@ def logout_view(request):
 
 @login_required
 def profile(request):
-    """Show account data; order history awaits the agreed Order schema."""
+    user_orders = list(
+        request.user.orders
+        .prefetch_related('items__book')
+        .order_by('-created_at', '-pk')
+    )
+
+    for order in user_orders:
+        order.total_amount = sum(
+            (
+                item.unit_price * item.quantity
+                for item in order.items.all()
+            ),
+            Decimal('0.00'),
+        )
+
     return render(request, 'home.html', {
         'page_type': 'profile',
         'page_title': 'Профиль',
         'profile_user': request.user,
-        'order_history_available': False,
-        # TODO (DATABASE): add order history to this context after the Order
-        # and OrderItem models and their user relationship are approved.
+        'orders': user_orders,
+        'order_count': len(user_orders),
+        'order_history_available': True,
     })
