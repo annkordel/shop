@@ -19,6 +19,16 @@ class UnicodeCasefold(Func):
     arity = 1
     output_field = CharField()
 
+def _convert_english_layout_to_russian(value):
+    english = "qwertyuiop[]asdfghjkl;'zxcvbnm,./"
+    russian = "йцукенгшщзхъфывапролджэячсмитьбю."
+
+    translation = str.maketrans(
+        english + english.upper(),
+        russian + russian.upper()
+    )
+
+    return value.translate(translation)
 
 def _get_favorite_ids(request):
     """Return clean, unique integer book IDs stored in the user's session."""
@@ -78,21 +88,38 @@ def _catalog_response(request):
         books = Book.objects.none()
 
     if search_query:
-        normalized_query = search_query.casefold()
+        converted_query = _convert_english_layout_to_russian(search_query)
+
+        search_variants = {search_query, converted_query}
 
         if connection.vendor == 'sqlite':
             books = books.annotate(
                 title_search=UnicodeCasefold(F('title')),
                 author_search=UnicodeCasefold(F('author__name'))
-            ).filter(
-                Q(title_search__contains=normalized_query) |
-                Q(author_search__contains=normalized_query)
             )
+
+            search_filter = Q()
+
+            for query in search_variants:
+                normalized_query = query.casefold()
+
+                search_filter |= (
+                        Q(title_search__contains=normalized_query) |
+                        Q(author_search__contains=normalized_query)
+                )
+
+            books = books.filter(search_filter)
+
         else:
-            books = books.filter(
-                Q(title__icontains=search_query) |
-                Q(author__name__icontains=search_query)
-            )
+            search_filter = Q()
+
+            for query in search_variants:
+                search_filter |= (
+                        Q(title__icontains=query) |
+                        Q(author__name__icontains=query)
+                )
+
+            books = books.filter(search_filter)
 
     if category_id:
         books = books.filter(categories__id=category_id)
