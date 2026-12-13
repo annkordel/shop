@@ -347,9 +347,13 @@ input:-webkit-autofill:active {
 
 .book-cover {
     width: 100%;
-    height: auto;
-    display: block;
+    height: 500px;
     object-fit: contain;
+    display: block;
+}
+.book-cover-card {
+    max-width: 380px;
+    margin: 0 auto;
 }
 
 .book-no-cover {
@@ -361,7 +365,7 @@ input:-webkit-autofill:active {
     justify-content: center;
 }
 
-/* Компактные характеристики */
+
 
 .book-info-table {
     width: auto !important;
@@ -576,3 +580,5 @@ input:-webkit-autofill:active {
 .cart-table {
     border-radius: 8px;
 }
+
+
