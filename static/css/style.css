@@ -337,3 +337,90 @@ input:-webkit-autofill:active {
     background-color: #3C493A;
     border-color: #3C493A;
 }
+
+/* Обложка книги */
+
+.book-cover-card {
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+.book-cover {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+.book-no-cover {
+    background-color: #E8E1D7;
+    color: #3C493A;
+    min-height: 450px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Компактные характеристики */
+
+.book-info-table {
+    width: auto !important;
+    max-width: 100%;
+    display: inline-table;
+    margin-bottom: 0;
+}
+
+.book-info-table td {
+    padding: 6px 16px 6px 0;
+    vertical-align: middle;
+}
+
+.book-info-table td:first-child {
+    color: #3C493A;
+    white-space: nowrap;
+    padding-right: 30px;
+}
+
+.book-info-table td:last-child {
+    color: #0E1A20;
+}
+
+.book-actions {
+    width: 80%;
+    margin: 0 auto;
+}
+
+.book-actions .btn {
+    width: 100%;
+}
+.book-cover-card + .d-grid > .btn,
+.book-cover-card + .d-grid form {
+    width: 60%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.book-info-table {
+    --bs-table-bg: #F2EBE1;
+    background-color: #F2EBE1;
+}
+.book-category {
+    background-color: #3C493A;
+    color: #F2EBE1;
+    font-family: 'IBM Plex Mono', sans-serif;
+    font-weight: 400;
+    padding: 10px 18px;
+    font-size: 1rem;
+    border-radius: 4px !important;
+}
+
+.catalog-book-category {
+    display: inline-block;
+    background-color: #3C493A;
+    color: #F2EBE1;
+    font-family: 'IBM Plex Mono', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 400;
+    padding: 5px 8px;
+    border-radius: 3px !important;
+}
