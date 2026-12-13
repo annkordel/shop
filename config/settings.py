@@ -33,6 +33,7 @@ INSTALLED_APPS = [
     'catalog',
     'accounts',
     'orders',
+    "shop_orders",
 ]
 
 LOGIN_URL = 'accounts:login'
