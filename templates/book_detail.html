@@ -1,97 +1,168 @@
-<div class="row mt-5">
+
+<div class="row mt-5 mb-5">
 
     <div class="col-md-4 col-lg-3 mb-4">
-        <div class="card shadow">
+
+        <div class="card border-0 shadow-sm">
             {% if selected_book.cover %}
-                <img src="{{ selected_book.cover.url }}" class="card-img-top" alt="{{ selected_book.title }}">
+                <img
+                    src="{{ selected_book.cover.url }}"
+                    class="card-img-top"
+                    alt="{{ selected_book.title }}"
+                >
             {% else %}
-                <div class="bg-light text-center py-5 rounded">
-                    <span class="text-muted">Нет обложки</span>
+                <div class="book-no-cover text-center py-5">
+                    <i class="bi bi-book display-3"></i>
+                    <p class="mt-3 mb-0">Нет обложки</p>
                 </div>
             {% endif %}
         </div>
-                <div class="d-grid gap-2 mt-4">
-            <p class="fs-3 fw-bold price-color text-center mb-2">{{ selected_book.price }} BYN</p>
-            <button class="btn btn-primary btn-lg">В корзину</button>
 
-            <form action="{% url 'catalog:toggle_favorite' selected_book.id %}" method="post" class="d-grid">
-                {% csrf_token %}
-                <input type="hidden" name="next" value="{{ request.get_full_path }}">
-                <button type="submit" class="btn btn-outline-danger">
-                    {% if selected_book.id in favorite_book_ids %}
-                        <i class="bi bi-heart-fill text-danger"></i> В избранном
-                    {% else %}
-                        <i class="bi bi-heart"></i> В избранное
-                    {% endif %}
-                </button>
-            </form>
+        <div class="d-grid gap-2 mt-4">
+
+            <p class="fs-3 fw-bold price-color text-center mb-2">
+                {{ selected_book.price }} BYN
+            </p>
+
+            <button class="btn btn-primary btn-lg">
+               В корзину
+            </button>
+
+            <form
+    action="{% url 'catalog:toggle_favorite' selected_book.id %}"
+    method="post"
+    class="d-grid"
+>
+    {% csrf_token %}
+
+    <input
+        type="hidden"
+        name="next"
+        value="{{ request.get_full_path }}"
+    >
+
+    <button type="submit" class="btn btn-outline-danger">
+        {% if selected_book.id in favorite_book_ids %}
+            <i class="bi bi-heart-fill text-danger"></i>
+        {% else %}
+            <i class="bi bi-heart"></i>
+        {% endif %}
+    </button>
+</form>
+
         </div>
     </div>
+
 
     <div class="col-md-8 col-lg-9">
 
         <nav aria-label="breadcrumb" class="mb-3">
-            <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="{% url 'catalog:book_list' %}" class="custom-link">Каталог</a></li>
-                <li class="breadcrumb-item active" aria-current="page">{{ selected_book.title }}</li>
+            <ol class="breadcrumb book-breadcrumb">
+                <li class="breadcrumb-item">
+                    <a href="{% url 'catalog:book_list' %}" class="custom-link">
+                        Каталог
+                    </a>
+                </li>
+
+                <li class="breadcrumb-item active" aria-current="page">
+                    {{ selected_book.title }}
+                </li>
             </ol>
         </nav>
 
-        <h1 class="display-5 mb-2">{{ selected_book.title }}</h1>
-        <p class="text-muted fs-5 mb-4">{{ selected_book.author.name }}</p>
-        
+
+        <h1 class="display-5 mb-2">
+            {{ selected_book.title }}
+        </h1>
+
+        <p class="text-muted fs-5 mb-4">
+            {{ selected_book.author.name }}
+        </p>
+
         <div class="mb-4">
             {% for category in selected_book.categories.all %}
-                <span class="badge bg-secondary me-1">{{ category.name }}</span>
+                <span class="badge book-category me-1 mb-1">
+                    {{ category.name }}
+                </span>
             {% empty %}
-                <span class="badge bg-light text-dark border">Без категории</span>
+                <span class="badge book-category">
+                    Без категории
+                </span>
             {% endfor %}
         </div>
 
-        <hr>
+
+        <hr class="book-divider">
 
         <div class="d-none d-md-flex align-items-center justify-content-between my-4">
-            <p class="fs-3 fw-bold price-color mb-0">{{ selected_book.price }} BYN</p>
-            <div class="d-flex gap-2">
-                <button class="btn btn-primary px-5">В корзину</button>
-            </div>
+            <p class="fs-3 fw-bold price-color mb-0">
+                {{ selected_book.price }} BYN
+            </p>
+
+            <button class="btn btn-primary px-5">
+                В корзину
+            </button>
         </div>
 
-        <hr>
 
-        <h4 class="mt-4">О книге</h4>
-        <p>{{ selected_book.description|default:"Описание отсутствует."|linebreaks }}</p>
+        <hr class="book-divider">
 
-        <h4 class="mt-4">Характеристики</h4>
-        <table class="table table-sm table-borderless w-50 mt-3">
-            <tbody>
-                <tr>
-                    <td class="text-muted">Автор</td>
-                    <td>{{ selected_book.author.name }}</td>
-                </tr>
-                <tr>
-                    <td class="text-muted">Наличие</td>
-                    <td>
-                        {% if selected_book.in_stock %}
-                            <span class="text-success">В наличии</span>
-                        {% else %}
-                            <span class="text-danger">Нет в наличии</span>
-                        {% endif %}
-                    </td>
-                </tr>
-            </tbody>
-        </table>
+        <section class="mt-4">
+            <h4 class="book-section-title mb-3">
+                О книге
+            </h4>
+
+            <div class="book-description">
+                {{ selected_book.description|default:"Описание отсутствует."|linebreaks }}
+            </div>
+        </section>
+
+        <section class="mt-5">
+            <h4 class="book-section-title mb-3">
+                Характеристики
+            </h4>
+
+            <table class="table table-sm table-borderless book-info-table mt-3">
+                <tbody>
+                    <tr>
+                        <td>Автор</td>
+                        <td>{{ selected_book.author.name }}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Наличие</td>
+                        <td>
+                            {% if selected_book.in_stock %}
+                                <span class="book-stock">
+                                    <i class="bi bi-check-circle-fill me-1"></i>
+                                    В наличии
+                                </span>
+                            {% else %}
+                                <span class="book-out-stock">
+                                    <i class="bi bi-x-circle-fill me-1"></i>
+                                    Нет в наличии
+                                </span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
 
         <div class="mt-5">
             {% if next_url %}
-                <a href="{{ next_url }}" class="btn btn-outline-secondary">
-                    ← Назад к результатам
+                <a href="{{ next_url }}" class="btn btn-outline-back">
+                    <i class="bi bi-arrow-left me-2"></i>
+                    Назад к результатам
                 </a>
             {% else %}
-                <a href="{% url 'catalog:book_list' %}" class="btn btn-outline-secondary">
-                    ← Вернуться в каталог
+                <a href="{% url 'catalog:book_list' %}" class="btn btn-outline-back">
+                    <i class="bi bi-arrow-left me-2"></i>
+                    Вернуться в каталог
                 </a>
             {% endif %}
         </div>
+
     </div>
 </div>

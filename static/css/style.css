@@ -85,7 +85,7 @@ h1, h2, h3, h4, h5 {
 
 .page-link:hover {
     color: #F2EBE1 !important; 
-    background-color: #3C493A !important; 
+    background-color: #acb8a9 !important; 
     border-color: #3C493A !important;
 }
 
@@ -102,7 +102,7 @@ h1, h2, h3, h4, h5 {
     border-color: #ccc !important;
 }
 
-    /* Контейнер-полка */
+
     .genre-shelf-container {
         display: flex;
         align-items: flex-end;
@@ -211,4 +211,129 @@ input:-webkit-autofill:active {
     -webkit-text-fill-color: #0E1A20 !important; 
 
     transition: background-color 5000s ease-in-out 0s;
+}
+
+
+.form-select {
+    background-color: #FFFFFF !important;
+    color: #0E1A20 !important;
+    border: 1px solid #ced4da !important;
+    outline: none !important;
+}
+
+
+.form-select:focus {
+    border-color: #3C493A !important;
+    box-shadow: 0 0 0 0.25rem rgba(60, 73, 58, 0.25) !important;
+}
+
+.form-select option:checked {
+    background-color: #E0E9DF !important;
+    color: #0E1A20 !important;
+}
+
+
+.form-select option:hover {
+    background-color: #E0E9DF !important;
+    color: #0E1A20 !important;
+}
+
+.btn-outline-danger {
+    color: #B5552B !important;
+    border-color: #B5552B !important;
+}
+
+.btn-outline-danger:hover,
+.btn-outline-danger:focus,
+.btn-outline-danger:active {
+    background-color: #B5552B !important;
+    border-color: #B5552B !important;
+    color: #F2EBE1 !important;
+}
+
+.bi-heart-fill.text-danger {
+    color: #B5552B !important;
+}
+
+
+/* Страница отдельной книги */
+
+.book-no-cover {
+    background-color: #E8E1D7;
+    color: #3C493A;
+    min-height: 300px;
+}
+
+.book-breadcrumb {
+    font-family: 'IBM Plex Mono', sans-serif;
+    font-size: 0.85rem;
+}
+
+.book-breadcrumb .active {
+    color: #3C493A;
+}
+
+.book-divider {
+    border-color: #3C493A;
+    opacity: 0.3;
+}
+
+.book-category {
+    background-color: #3C493A;
+    color: #F2EBE1;
+    font-family: 'IBM Plex Mono', sans-serif;
+    font-weight: 400;
+    padding: 7px 12px;
+    border-radius: 2px;
+}
+
+.book-section-title {
+    color: #3C493A;
+}
+
+.book-description {
+    color: #0E1A20;
+    line-height: 1.8;
+}
+
+.book-info-table {
+    max-width: 500px;
+}
+
+.book-info-table td {
+    padding: 10px 12px;
+    vertical-align: middle;
+}
+
+.book-info-table td:first-child {
+    color: #3C493A;
+    width: 140px;
+}
+
+.book-info-table td:last-child {
+    color: #0E1A20;
+}
+
+.book-stock {
+    color: #3C493A;
+}
+
+.book-out-stock {
+    color: #B5552B;
+}
+
+.favorite-heart {
+    color: #B5552B !important;
+}
+
+.btn-outline-back {
+    color: #3C493A;
+    border: 1px solid #3C493A;
+    background-color: transparent;
+}
+
+.btn-outline-back:hover {
+    color: #F2EBE1;
+    background-color: #3C493A;
+    border-color: #3C493A;
 }
