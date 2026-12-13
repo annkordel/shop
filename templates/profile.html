@@ -1,4 +1,45 @@
-<div class="container py-5 text-center">
-    <h1>Раздел в разработке</h1>
-    <p class="text-muted">Скоро здесь появится контент.</p>
+<div class="row justify-content-center mt-5">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow">
+            <div class="card-body p-5 text-center">
+
+                <div class="mb-3">
+                    <i class="bi bi-person-circle text-muted" style="font-size: 5rem;"></i>
+                </div>
+                
+                <h2 class="mb-1">{{ profile_user.username }}</h2>
+                <p class="text-muted">{{ profile_user.email|default:"Email не указан" }}</p>
+                
+                <hr class="my-4">
+
+                <div class="d-flex justify-content-center gap-2 mb-5">
+                    <a href="{% url 'accounts:password_change' %}" class="btn btn-outline-secondary">
+                        <i class="bi bi-key"></i> Сменить пароль
+                    </a>
+
+                    <form method="post" action="{% url 'accounts:logout' %}" class="d-inline">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-outline-danger">
+                            <i class="bi bi-box-arrow-right"></i> Выйти
+                        </button>
+                    </form>
+                </div>
+
+                <div class="text-start">
+                    <h4 class="mb-3">История заказов</h4>
+                    
+                    {% if order_history_available %}
+
+                        <p>Таблица заказов</p>
+                    {% else %}
+                        <div class="alert alert-light border text-center py-4">
+                            <i class="bi bi-box text-muted fs-3 mb-2 d-block"></i>
+                            <p class="text-muted mb-0">У вас пока нет оформленных заказов.</p>
+                        </div>
+                    {% endif %}
+                </div>
+                
+            </div>
+        </div>
+    </div>
 </div>
