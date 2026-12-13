@@ -116,7 +116,8 @@ def _catalog_response(request):
 
     favorite_book_ids = _get_favorite_ids(request)
 
-    return render(request, 'catalog/book_list.html', {
+    return render(request, 'home.html', {
+        'page_type': 'catalog',
         'page_obj': page_obj,
         'books': page_obj.object_list,
         'categories': categories,
