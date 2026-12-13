@@ -1,192 +1,136 @@
+<div class="row mt-5">
+    <div class="col-12">
+        <h1 class="mb-4 display-5">Корзина</h1>
+    </div>
+</div>
 
-<div class="container py-5">
+{% if cart_items %}
+    <div class="row">
 
-    <div class="row mt-3 mb-4">
-        <div class="col-12">
-            <h1 class="display-4">Корзина</h1>
+        <div class="col-lg-8 mb-4">
+            <div class="card border-0 shadow-sm cart-card">
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table mb-0 align-middle cart-table">
+                            <thead class="table-light">
+                                <tr>
+                                    <th scope="col" class="ps-4">Товар</th>
+                                    <th scope="col">Цена</th>
+                                    <th scope="col" class="text-center">Кол-во</th>
+                                    <th scope="col" class="text-end">Сумма</th>
+                                    <th scope="col" class="text-center pe-4"></th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for item in cart_items %}
+                                    <tr>
+                                        <td class="ps-4">
+                                            <div class="d-flex align-items-center">
+                                                {% if item.book.cover %}
+                                                    <img src="{{ item.book.cover.url }}" alt="{{ item.book.title }}" class="cart-book-cover me-3" style="width: 60px; height: 90px; object-fit: cover;">
+                                                {% else %}
+                                                    <div class="cart-no-cover me-3 d-flex align-items-center justify-content-center bg-light rounded" style="width: 60px; height: 90px;">
+                                                        <span class="text-muted small">Нет фото</span>
+                                                    </div>
+                                                {% endif %}
+
+                                                <div>
+                                                    <h6 class="mb-1 cart-book-title">
+                                                        <a href="{% url 'catalog:book_detail' item.book.id %}" class="custom-link">
+                                                            {{ item.book.title }}
+                                                        </a>
+                                                    </h6>
+                                                    <p class="text-muted small mb-0">
+                                                        {{ item.book.author.name }}
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </td>
+
+                                        <td class="cart-price">
+                                            {{ item.book.price }} BYN
+                                        </td>
+
+                                        <td class="text-center">
+                                            <span class="cart-quantity">
+                                                {{ item.quantity }} шт.
+                                            </span>
+                                        </td>
+
+                                        <td class="text-end fw-bold price-color">
+                                            {{ item.line_total }} BYN
+                                        </td>
+
+                                        <td class="text-center pe-4">
+                                            <form action="{% url 'orders:cart_remove' item.book.id %}" method="post">
+                                                {% csrf_token %}
+                                                <button type="submit" class="btn btn-outline-danger btn-sm" title="Удалить из корзины">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm cart-summary">
+                <div class="card-body p-4">
+                    <h3 class="mb-4">Итого</h3>
+
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="text-muted">Товары ({{ cart_items|length }}):</span>
+                        <span>{{ cart_total }} BYN</span>
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-4">
+                        <span class="text-muted">Доставка:</span>
+                        <span>Бесплатно</span>
+                    </div>
+
+                    <hr class="cart-divider">
+
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h5 class="mb-0 fw-bold">К оплате:</h5>
+                        <h4 class="mb-0 fw-bold price-color">{{ cart_total }} BYN</h4>
+                    </div>
+
+                    <div class="d-grid gap-2">
+
+                        <form method="post" action="{% url 'orders:checkout' %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-primary btn-lg w-100">
+                                Оформить заказ
+                            </button>
+                        </form>
+
+                        <a href="{% url 'catalog:book_list' %}" class="btn btn-outline-secondary">
+                            Продолжить покупки
+                        </a>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
-    {% if cart_items %}
-        <div class="row">
+{% else %}
 
-            <!-- Список товаров -->
-            <div class="col-lg-8 mb-4">
-                <div class="card border-0 shadow-sm cart-card">
-                    <div class="card-body p-0">
-                        <div class="table-responsive">
-                            <table class="table mb-0 align-middle cart-table">
-                                <thead>
-                                    <tr>
-                                        <th scope="col" class="ps-4">Товар</th>
-                                        <th scope="col">Цена</th>
-                                        <th scope="col" class="text-center">Кол-во</th>
-                                        <th scope="col" class="text-end">Сумма</th>
-                                        <th scope="col" class="text-center pe-4"></th>
-                                    </tr>
-                                </thead>
-
-                                <tbody>
-                                    {% for item in cart_items %}
-                                        <tr>
-                                            <td class="ps-4">
-                                                <div class="d-flex align-items-center">
-
-                                                    {% if item.book.cover %}
-                                                        <img
-                                                            src="{{ item.book.cover.url }}"
-                                                            alt="{{ item.book.title }}"
-                                                            class="cart-book-cover me-3"
-                                                        >
-                                                    {% else %}
-                                                        <div class="cart-no-cover me-3">
-                                                            <div class="cart-no-cover me-3">
-                                                                 Нет обложки
-                                                            </div>
-                                                        </div>
-                                                    {% endif %}
-
-                                                    <div>
-                                                        <h6 class="mb-1 cart-book-title">
-                                                            <a
-                                                                href="{% url 'catalog:book_detail' item.book.id %}"
-                                                                class="custom-link"
-                                                            >
-                                                                {{ item.book.title }}
-                                                            </a>
-                                                        </h6>
-
-                                                        <p class="text-muted small mb-0">
-                                                            {{ item.book.author.name }}
-                                                        </p>
-                                                    </div>
-
-                                                </div>
-                                            </td>
-
-                                            <td class="cart-price">
-                                                {{ item.book.price }} BYN
-                                            </td>
-
-                                            <td class="text-center">
-                                                <span class="cart-quantity">
-                                                    {{ item.quantity }} шт.
-                                                </span>
-                                            </td>
-
-                                            <td class="text-end fw-bold price-color">
-                                                {{ item.line_total }} BYN
-                                            </td>
-
-                                            <td class="text-center pe-4">
-                                                <form
-                                                    action="{% url 'orders:cart_remove' item.book.id %}"
-                                                    method="post"
-                                                >
-                                                    {% csrf_token %}
-
-                                                    <button
-                                                        type="submit"
-                                                        class="cart-remove"
-                                                        title="Удалить из корзины"
-                                                    >
-                                                        <button type="submit" class="btn btn-outline-danger btn-sm">
-                                                        Удалить из корзины
-</button>
-                                                    </button>
-                                                </form>
-                                            </td>
-                                        </tr>
-                                    {% endfor %}
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
+    <div class="row justify-content-center mt-5">
+        <div class="col-md-7 col-lg-6 text-center">
+            <div class="card border-0 shadow-sm cart-empty-card">
+                <div class="card-body p-5">
+                    
+                    <h3 class="mt-4 mb-3">Ваша корзина пуста</h3>
+                    <p class="text-muted mb-4">Самое время добавить в неё что-нибудь из нашего каталога.</p>
+                    <a href="{% url 'catalog:book_list' %}" class="btn btn-primary px-4">Перейти в каталог</a>
                 </div>
-            </div>
-
-            <!-- Итоговая сумма -->
-            <div class="col-lg-4">
-                <div class="card border-0 shadow-sm cart-summary">
-                    <div class="card-body p-4">
-
-                        <h3 class="mb-4">Итого</h3>
-
-                        <div class="d-flex justify-content-between mb-3">
-                            <span class="text-muted">
-                                Товары ({{ cart_items|length }}):
-                            </span>
-                            <span>{{ cart_total }} BYN</span>
-                        </div>
-
-                        <div class="d-flex justify-content-between mb-4">
-                            <span class="text-muted">Доставка:</span>
-                            <span>Бесплатно</span>
-                        </div>
-
-                        <hr class="cart-divider">
-
-                        <div class="d-flex justify-content-between align-items-center mb-4">
-                            <h5 class="mb-0 fw-bold">К оплате:</h5>
-                            <h4 class="mb-0 fw-bold price-color">
-                                {{ cart_total }} BYN
-                            </h4>
-                        </div>
-
-                        <div class="d-grid gap-2">
-                            <a
-                                href="{% url 'orders:checkout' %}"
-                                class="btn btn-primary btn-lg"
-                            >
-                                Оформить заказ
-                            </a>
-
-                            <a
-                                href="{% url 'catalog:book_list' %}"
-                                class="btn btn-outline-back"
-                            >
-                                Продолжить покупки
-                            </a>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-
-        </div>
-
-    {% else %}
-
-        <!-- Пустая корзина -->
-        <div class="row justify-content-center mt-5">
-            <div class="col-md-7 col-lg-6 text-center">
-
-                <div class="card border-0 shadow-sm cart-empty-card">
-                    <div class="card-body p-5">
-
-                        
-
-                        <h3 class="mt-4 mb-3">
-                            Ваша корзина пуста
-                        </h3>
-
-                        <p class="text-muted mb-4">
-                            Самое время добавить в неё что-нибудь из нашего каталога.
-                        </p>
-
-                        <a
-                            href="{% url 'catalog:book_list' %}"
-                            class="btn btn-primary px-4"
-                        >
-                            Перейти в каталог
-                        </a>
-
-                    </div>
-                </div>
-
             </div>
         </div>
-
-    {% endif %}
-
-</div>
+    </div>
+{% endif %}
