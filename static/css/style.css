@@ -424,3 +424,155 @@ input:-webkit-autofill:active {
     padding: 5px 8px;
     border-radius: 3px !important;
 }
+
+
+
+.cart-card,
+.cart-summary,
+.cart-empty-card {
+    background-color: #fff;
+    border-radius: 8px !important;
+    box-shadow: 0 4px 12px rgba(14, 26, 32, 0.12);
+}
+
+.cart-table {
+    --bs-table-bg: #F2EBE1;
+    --bs-table-color: #0E1A20;
+    --bs-table-hover-bg: #E8E1D7;
+    margin-bottom: 0;
+}
+
+.cart-table thead th {
+    background-color: #3C493A;
+    color: #F2EBE1;
+    font-family: 'IBM Plex Mono', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 400;
+    padding: 16px 10px;
+    border: none;
+    white-space: nowrap;
+}
+
+.cart-table tbody td {
+    background-color: #F2EBE1;
+    border-bottom: 1px solid rgba(60, 73, 58, 0.2);
+    padding: 16px 10px;
+}
+
+.cart-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.cart-book-cover {
+    width: 60px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 2px;
+}
+
+.cart-no-cover {
+    width: 60px;
+    height: 90px;
+    background-color: #E8E1D7;
+    color: #3C493A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.65rem;
+    padding: 4px;
+}
+
+.cart-book-title {
+    font-family: 'Gogol', serif;
+    font-size: 1rem;
+}
+
+.cart-price {
+    white-space: nowrap;
+}
+
+.cart-quantity {
+    display: inline-block;
+    padding: 6px 10px;
+    color: #3C493A;
+    border: none;
+    border-radius: 0;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.cart-remove {
+    border: none;
+    background: transparent;
+    color: #B5552B;
+    font-family: 'IBM Plex Mono', sans-serif;
+    font-size: 0.7rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: opacity 0.2s ease;
+}
+
+.cart-remove:hover {
+    opacity: 0.65;
+}
+
+.cart-summary h3 {
+    font-family: 'Gogol', serif;
+}
+
+.cart-divider {
+    border-color: #3C493A;
+    opacity: 0.4;
+}
+
+.cart-summary .btn {
+    border-radius: 4px;
+}
+
+.cart-empty-icon {
+    font-size: 3.5rem;
+    color: #3C493A;
+}
+
+.cart-empty-card h3 {
+    font-family: 'Gogol', serif;
+}
+
+@media (max-width: 767px) {
+    .cart-table {
+        min-width: 650px;
+    }
+
+    .cart-summary {
+        margin-top: 10px;
+    }
+}
+.cart-summary .price-color {
+    font-family: 'IBM Plex Mono', sans-serif;
+    font-size: 1.2rem;
+}
+.cart-card {
+    background-color: #fff !important;
+}
+
+.cart-table {
+    --bs-table-bg: #fff;
+}
+
+.cart-table thead th {
+    background-color: #3C493A !important;
+}
+
+.cart-table tbody td {
+    background-color: #fff !important;
+}
+
+.cart-card {
+    border-radius: 8px !important;
+    overflow: hidden;
+}
+
+.cart-table {
+    border-radius: 8px;
+}
