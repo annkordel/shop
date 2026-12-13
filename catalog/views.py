@@ -192,24 +192,78 @@ def book_detail(request, book_id):
         'next_url': next_url,
     })
 
-
-
 def favorites(request):
-    """Show favorite books saved in the current browser session."""
+    """Show favorite books with search, sorting and pagination."""
     favorite_ids = _get_favorite_ids(request)
+
     favorite_books = (
         Book.objects.filter(pk__in=favorite_ids)
         .select_related('author')
         .prefetch_related('categories')
-        .order_by('-created_at', '-pk')
     )
+
+    search_query = request.GET.get('q', '').strip()
+    sort_option = request.GET.get('sort', 'date')
+
+    if search_query:
+        converted_query = _convert_english_layout_to_russian(search_query)
+        search_variants = {search_query, converted_query}
+
+        if connection.vendor == 'sqlite':
+            favorite_books = favorite_books.annotate(
+                title_search=UnicodeCasefold(F('title')),
+                author_search=UnicodeCasefold(F('author__name'))
+            )
+
+            search_filter = Q()
+
+            for query in search_variants:
+                normalized_query = query.casefold()
+                search_filter |= (
+                    Q(title_search__contains=normalized_query) |
+                    Q(author_search__contains=normalized_query)
+                )
+
+            favorite_books = favorite_books.filter(search_filter)
+
+        else:
+            search_filter = Q()
+
+            for query in search_variants:
+                search_filter |= (
+                    Q(title__icontains=query) |
+                    Q(author__name__icontains=query)
+                )
+
+            favorite_books = favorite_books.filter(search_filter)
+
+    sort_options = {
+        'date': ('-created_at', '-pk'),
+        'title': ('title', 'pk'),
+        'author': ('author__name', 'title', 'pk'),
+    }
+
+    if sort_option not in sort_options:
+        sort_option = 'date'
+
+    favorite_books = favorite_books.order_by(*sort_options[sort_option])
+
+    paginator = Paginator(favorite_books, BOOKS_PER_PAGE)
+    page_obj = paginator.get_page(request.GET.get('page'))
+
+    query_parameters = request.GET.copy()
+    query_parameters.pop('page', None)
+
     return render(request, 'home.html', {
         'page_type': 'favorites',
         'page_title': 'Избранное',
-        'books': favorite_books,
+        'page_obj': page_obj,
+        'books': page_obj.object_list,
+        'search_query': search_query,
+        'sort_option': sort_option,
+        'pagination_query_string': query_parameters.urlencode(),
         'favorite_book_ids': favorite_ids,
     })
-
 
 @require_POST
 def toggle_favorite(request, book_id):
