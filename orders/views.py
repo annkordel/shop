@@ -1,18 +1,21 @@
 from decimal import Decimal
+from urllib.parse import urlencode
 
 from django.contrib import messages
-from django.http import HttpResponse
+from django.contrib.auth import REDIRECT_FIELD_NAME
+from django.db import transaction
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.views.decorators.http import require_POST
 
 from catalog.models import Book
+from shop_orders.models import Order, OrderItem
 
 
 CART_SESSION_KEY = 'shopping_cart'
 
 
 def _get_cart(request):
-    """Return a sanitized {book_id: quantity} cart from the session."""
     raw_cart = request.session.get(CART_SESSION_KEY, {})
     if not isinstance(raw_cart, dict):
         return {}
@@ -31,21 +34,27 @@ def _get_cart(request):
             and raw_quantity > 0
         ):
             cart[str(book_id)] = raw_quantity
+
     return cart
 
 
 def cart_detail(request):
-    """Render current session cart and calculate totals from current DB prices."""
     cart = _get_cart(request)
-    books = Book.objects.filter(pk__in=[int(book_id) for book_id in cart]).select_related('author')
+    books = (
+        Book.objects
+        .filter(pk__in=[int(book_id) for book_id in cart])
+        .select_related('author')
+    )
     books_by_id = {book.pk: book for book in books}
 
     cart_items = []
     cart_total = Decimal('0.00')
+
     for raw_book_id, quantity in cart.items():
         book = books_by_id.get(int(raw_book_id))
         if book is None:
             continue
+
         line_total = book.price * quantity
         cart_items.append({
             'book': book,
@@ -64,7 +73,6 @@ def cart_detail(request):
 
 @require_POST
 def cart_add(request, book_id):
-    """Add one available book to the session cart; no Order model is needed."""
     book = get_object_or_404(Book, pk=book_id)
     if not book.in_stock:
         messages.error(request, 'Этой книги сейчас нет в наличии.')
@@ -81,7 +89,6 @@ def cart_add(request, book_id):
 
 @require_POST
 def cart_remove(request, item_id):
-    """Remove a book from the session cart. item_id is the Book primary key."""
     cart = _get_cart(request)
     cart.pop(str(item_id), None)
     request.session[CART_SESSION_KEY] = cart
@@ -89,30 +96,89 @@ def cart_remove(request, item_id):
     return redirect('orders:cart')
 
 
+@require_POST
 def checkout(request):
-    """Checkout is intentionally blocked until order tables are approved."""
-    # TODO (DATABASE): implement Order/OrderItem creation in a transaction after
-    # the database developer supplies the approved schema and deletion rules.
-    # TODO (FRONTEND): provide the checkout form/confirmation contract.
-    return HttpResponse(
-        'Оформление заказа временно недоступно: ожидается согласованная структура заказов.',
-        status=501,
-    )
+    if not request.user.is_authenticated:
+        messages.info(request, 'Для оформления заказа сначала войдите в аккаунт.')
+        login_url = reverse('accounts:login')
+        cart_url = reverse('orders:cart')
+        query = urlencode({REDIRECT_FIELD_NAME: cart_url})
+        return redirect(f'{login_url}?{query}')
+
+    cart = _get_cart(request)
+    if not cart:
+        messages.warning(request, 'Нельзя оформить пустую корзину.')
+        return redirect('orders:cart')
+
+    book_ids = [int(book_id) for book_id in cart]
+
+    checkout_error = None
+    missing_book_ids = []
+
+    with transaction.atomic():
+        books = list(
+            Book.objects
+            .select_for_update()
+            .filter(pk__in=book_ids)
+        )
+        books_by_id = {book.pk: book for book in books}
+
+        missing_book_ids = [
+            book_id for book_id in book_ids
+            if book_id not in books_by_id
+        ]
+
+        if missing_book_ids:
+            checkout_error = 'Некоторые книги из корзины больше не существуют. Корзина обновлена.'
+        else:
+            unavailable_books = [
+                book.title for book in books
+                if not book.in_stock
+            ]
+            if unavailable_books:
+                checkout_error = (
+                    'Нельзя оформить заказ: нет в наличии — '
+                    + ', '.join(unavailable_books)
+                )
+            else:
+                order = Order.objects.create(user=request.user)
+                OrderItem.objects.bulk_create([
+                    OrderItem(
+                        order=order,
+                        book=books_by_id[int(book_id)],
+                        quantity=quantity,
+                        unit_price=books_by_id[int(book_id)].price,
+                    )
+                    for book_id, quantity in cart.items()
+                ])
+
+    if checkout_error:
+        for book_id in missing_book_ids:
+            cart.pop(str(book_id), None)
+        request.session[CART_SESSION_KEY] = cart
+        request.session.modified = True
+        messages.error(request, checkout_error)
+        return redirect('orders:cart')
+
+    request.session.pop(CART_SESSION_KEY, None)
+    request.session.modified = True
+    messages.success(request, f'Заказ №{order.pk} успешно оформлен.')
+    return redirect('accounts:profile')
 
 
 def order_list(request):
-    """Order history cannot be queried until an Order model exists."""
-    # TODO (DATABASE): provide Order and OrderItem models, including user ownership.
-    return HttpResponse(
-        'История заказов станет доступна после добавления моделей заказов.',
-        status=501,
-    )
+    if not request.user.is_authenticated:
+        login_url = reverse('accounts:login')
+        query = urlencode({REDIRECT_FIELD_NAME: reverse('accounts:profile')})
+        return redirect(f'{login_url}?{query}')
+    return redirect('accounts:profile')
 
 
 def order_detail(request, order_id):
-    """Order detail awaits the approved Order schema."""
-    # TODO (DATABASE): implement lookup and ownership check when Order exists.
-    return HttpResponse(
-        'Подробная информация о заказе пока не реализована.',
-        status=501,
-    )
+    if not request.user.is_authenticated:
+        login_url = reverse('accounts:login')
+        query = urlencode({REDIRECT_FIELD_NAME: reverse('accounts:profile')})
+        return redirect(f'{login_url}?{query}')
+
+    get_object_or_404(Order, pk=order_id, user=request.user)
+    return redirect('accounts:profile')
