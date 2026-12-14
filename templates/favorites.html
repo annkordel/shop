@@ -32,7 +32,7 @@
                 <option value="date_desc" {% if sort_option == 'date_desc' %}selected{% endif %}>Сначала новые</option>
                 <option value="title" {% if sort_option == 'title' %}selected{% endif %}>По названию</option>
                 <option value="author" {% if sort_option == 'author' %}selected{% endif %}>По автору</option>
-                
+
                 <option value="price_asc" {% if sort_option == 'price_asc' %}selected{% endif %}>Сначала дешевле</option>
                 <option value="price_desc" {% if sort_option == 'price_desc' %}selected{% endif %}>Сначала дороже</option>
             </select>
@@ -147,3 +147,55 @@
 
     </div>
 </div>
+
+{% if page_obj.has_other_pages %}
+<nav class="mt-4">
+    <ul class="pagination justify-content-center">
+
+        {% if page_obj.has_previous %}
+            <li class="page-item">
+                <a
+                    class="page-link"
+                    href="?page={{ page_obj.previous_page_number }}{% if pagination_query_string %}&{{ pagination_query_string }}{% endif %}"
+                >
+                    ←
+                </a>
+            </li>
+        {% endif %}
+
+
+        {% for num in page_obj.paginator.page_range %}
+
+            {% if page_obj.number == num %}
+                <li class="page-item active">
+                    <span class="page-link">{{ num }}</span>
+                </li>
+
+            {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                <li class="page-item">
+                    <a
+                        class="page-link"
+                        href="?page={{ num }}{% if pagination_query_string %}&{{ pagination_query_string }}{% endif %}"
+                    >
+                        {{ num }}
+                    </a>
+                </li>
+            {% endif %}
+
+        {% endfor %}
+
+
+        {% if page_obj.has_next %}
+            <li class="page-item">
+                <a
+                    class="page-link"
+                    href="?page={{ page_obj.next_page_number }}{% if pagination_query_string %}&{{ pagination_query_string }}{% endif %}"
+                >
+                    →
+                </a>
+            </li>
+        {% endif %}
+
+    </ul>
+</nav>
+{% endif %}
