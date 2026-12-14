@@ -128,6 +128,8 @@ def _catalog_response(request):
         'date': ('-created_at', '-pk'),
         'title': ('title', 'pk'),
         'author': ('author__name', 'title', 'pk'),
+        'price_asc': ('price', 'title', 'pk'),
+        'price_desc': ('-price', 'title', 'pk'),
     }
 
     if sort_option not in sort_options:
@@ -249,6 +251,8 @@ def favorites(request):
         'date': ('-created_at', '-pk'),
         'title': ('title', 'pk'),
         'author': ('author__name', 'title', 'pk'),
+        'price_asc': ('price', 'title', 'pk'),
+        'price_desc': ('-price', 'title', 'pk'),
     }
 
     if sort_option not in sort_options:
