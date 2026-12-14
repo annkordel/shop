@@ -12,7 +12,6 @@ services:
     volumes:
       - .:/app
       - sqlite_data:/app/data
-      - media_data:/app/media
 
 volumes:
   sqlite_data:
