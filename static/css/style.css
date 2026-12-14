@@ -347,9 +347,13 @@ input:-webkit-autofill:active {
 
 .book-cover {
     width: 100%;
-    height: auto;
-    display: block;
+    height: 500px;
     object-fit: contain;
+    display: block;
+}
+.book-cover-card {
+    max-width: 380px;
+    margin: 0 auto;
 }
 
 .book-no-cover {
@@ -361,7 +365,7 @@ input:-webkit-autofill:active {
     justify-content: center;
 }
 
-/* Компактные характеристики */
+
 
 .book-info-table {
     width: auto !important;
@@ -575,4 +579,61 @@ input:-webkit-autofill:active {
 
 .cart-table {
     border-radius: 8px;
+}
+
+
+.text-custom-green {
+    color: #3C493A !important;
+}
+
+.border-custom-green {
+    border-color: #3C493A !important;
+}
+
+.accordion-button:hover {
+    box-shadow: inset 0 calc(-1 * var(--bs-accordion-border-width)) 0 #3C493A !important;
+}
+
+.accordion-button:not(.collapsed) {
+    background-color: #E0E9DF !important; 
+    color: #3C493A !important;           
+    box-shadow: inset 0 calc(-1 * var(--bs-accordion-border-width)) 0 #3C493A !important; 
+}
+
+.accordion-button:focus {
+    border-color: #3C493A !important;
+    box-shadow: 0 0 0 0.25rem rgba(60, 73, 58, 0.25) !important; 
+}
+
+.accordion-button:not(.collapsed)::after {
+
+    filter: brightness(0.5) sepia(1) hue-rotate(80deg) saturate(3) !important; 
+}
+
+
+.accordion-body.bg-light {
+    background-color: #ffffff !important; 
+}
+
+.accordion-item {
+    border-radius: 8px !important;
+    overflow: hidden; 
+    border: 1px solid #e3e3e3; 
+}
+
+
+.accordion-button {
+    border-radius: 8px !important;
+}
+
+
+.accordion-button:not(.collapsed) {
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+}
+
+
+.accordion-collapse .accordion-body {
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
 }
