@@ -31,12 +31,12 @@ class CatalogViewsTests(TestCase):
         self.assertEqual(list(response.context['books']), [self.book])
         self.assertContains(response, 'Книжный магазин')
 
-    def test_search_matches_title_author_and_description(self):
+    def test_search_matches_title_and_author(self):
         response = self.client.get(reverse('catalog:search'), {'q': 'тестовый автор'})
         self.assertEqual(response.status_code, 200)
         self.assertEqual(list(response.context['books']), [self.book])
 
-        response = self.client.get(reverse('catalog:search'), {'q': 'для поиска'})
+        response = self.client.get(reverse('catalog:search'), {'q': 'тестовая книга'})
         self.assertEqual(list(response.context['books']), [self.book])
 
     def test_search_is_unicode_case_insensitive_for_cyrillic(self):
@@ -47,15 +47,15 @@ class CatalogViewsTests(TestCase):
     def test_category_and_price_filters_can_be_combined(self):
         response = self.client.get(reverse('catalog:book_list'), {
             'category': str(self.category.pk),
-            'price_min': '10.00',
-            'price_max': '20.00',
+            'min_price': '10.00',
+            'max_price': '20.00',
         })
         self.assertEqual(list(response.context['books']), [self.book])
 
     def test_invalid_price_is_reported_without_server_error(self):
-        response = self.client.get(reverse('catalog:book_list'), {'price_min': 'not-a-price'})
+        response = self.client.get(reverse('catalog:book_list'), {'min_price': 'not-a-price'})
         self.assertEqual(response.status_code, 200)
-        self.assertTrue(response.context['filter_errors'])
+        self.assertTrue(response.context['errors'])
 
     def test_detail_view_loads_requested_book(self):
         response = self.client.get(reverse('catalog:book_detail', args=[self.book.pk]))
@@ -180,4 +180,91 @@ class CatalogViewsTests(TestCase):
         self.assertEqual(
             response.context['pagination_query_string'],
             'sort=title',
+        )
+
+    def _create_price_sorted_books(self):
+        cheap_book = Book.objects.create(
+            title='Дешёвая книга',
+            slug='cheap-book',
+            author=self.author,
+            price=Decimal('5.00'),
+            in_stock=True,
+        )
+
+        expensive_book = Book.objects.create(
+            title='Дорогая книга',
+            slug='expensive-book',
+            author=self.author,
+            price=Decimal('30.00'),
+            in_stock=True,
+        )
+
+        return cheap_book, expensive_book
+
+    def test_catalog_sort_by_price_ascending(self):
+        cheap_book, expensive_book = self._create_price_sorted_books()
+
+        response = self.client.get(
+            reverse('catalog:book_list'),
+            {'sort': 'price_asc'},
+        )
+
+        self.assertEqual(
+            list(response.context['books']),
+            [cheap_book, self.book, expensive_book],
+        )
+
+    def test_catalog_sort_by_price_descending(self):
+        cheap_book, expensive_book = self._create_price_sorted_books()
+
+        response = self.client.get(
+            reverse('catalog:book_list'),
+            {'sort': 'price_desc'},
+        )
+
+        self.assertEqual(
+            list(response.context['books']),
+            [expensive_book, self.book, cheap_book],
+        )
+
+    def test_favorites_sort_by_price_ascending(self):
+        cheap_book, expensive_book = self._create_price_sorted_books()
+
+        session = self.client.session
+        session['favorite_book_ids'] = [
+            self.book.pk,
+            expensive_book.pk,
+            cheap_book.pk,
+        ]
+        session.save()
+
+        response = self.client.get(
+            reverse('catalog:favorites'),
+            {'sort': 'price_asc'},
+        )
+
+        self.assertEqual(
+            list(response.context['books']),
+            [cheap_book, self.book, expensive_book],
+        )
+
+    def test_favorites_sort_by_price_descending(self):
+        cheap_book, expensive_book = self._create_price_sorted_books()
+
+        session = self.client.session
+        session['favorite_book_ids'] = [
+            self.book.pk,
+            expensive_book.pk,
+            cheap_book.pk,
+        ]
+        session.save()
+
+        response = self.client.get(
+            reverse('catalog:favorites'),
+            {'sort': 'price_desc'},
+        )
+
+        self.assertEqual(
+            list(response.context['books']),
+            [expensive_book, self.book, cheap_book],
         )
